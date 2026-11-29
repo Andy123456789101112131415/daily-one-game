@@ -1,8 +1,14 @@
-# 今日游戏: 数字拼图2048
+# 今日游戏: 数字华容道 Number Slide
 
 > 做一个有趣的网页小游戏
 
-类型名: `g0bed040c`
-审查: 1. 修复 move() 中 down 分支被截断导致的语法错误（board[r][c]=rr[r] 补全）。2. 修复 slide() 的 changed 判断错误：原逻辑用 arr.length 与过滤后长度比较恒为 false，改为逐位比较 row 与 res，确保移动/合并正确触发 addRandom 与渲染。3. move() 增加 addRandom、render、checkState 调用，修复分数不更新、无法生成新块、无法判定胜负的问题。4. 新增 canMove() 与 checkState()，实现胜利（2048）与失败（无空格且无可合并）判定，并显示 #g2048-over 覆盖层。5. render() 增加 gridW 为 0 时的兜底（默认 320），避免除零/NaN 尺寸。6. newBoard() 对 overEl 做空值保护，重置时移除 show 类，重置彻底。7. 绑定键盘（方向键/WASD）、触摸滑动、重来按钮与 resize 重绘；触摸使用 passive 监听避免阻塞。8. CSS 补全被截断的 #g2048-btn 样式及 #g2048-over 覆盖层样式，保持简洁白色主题；#g2048-board 增加 overflow:hidden 防止方块溢出，tile 增加 overflow:hidden 防止数字溢出。9. 移除未使用的 old 变量，避免冗余。
+类型名: `gd07d6fd5_12`
+审查: 1. 修复 JS 代码被截断：补全 handleKeyDown 中未完成的 `emptyIn` 变量，改为完整实现键盘方向键移动逻辑（方向键移动空位相邻方块）。
+2. 补全 CSS 中未闭合的 `.ns-tile.ns-correct` 规则，并补充 `.ns-message`、`.ns-actions`、`.ns-btn` 及响应式媒体查询样式，避免样式断裂。
+3. 增加 DOM 元素存在性检查，防止 null 引用。
+4. 在 tryMove 中增加索引边界检查，防止数组越界。
+5. 绑定重来按钮点击事件与键盘事件，确保重置彻底（重置 isWin、moves、消息、重新洗牌并渲染）。
+6. 洗牌后若已解则递归重洗，避免初始即胜利；洗牌使用 200 步随机移动保证可解性。
+7. 保持简洁白色主题，仅用绿色表示正确位置与胜利提示，无花哨元素。
 
 打开 platform.html 即可游玩！
