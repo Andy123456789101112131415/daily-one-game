@@ -12,6 +12,28 @@ function init(container) {
   var messageEl = container.querySelector('.ns-message');
   var restartBtn = container.querySelector('#ns-restart');
 
+  if (!gridEl || !movesEl || !messageEl || !restartBtn) {
+    return;
+  }
+
+  function getNeighbors(index) {
+    var row = Math.floor(index / size);
+    var col = index % size;
+    var result = [];
+    if (row > 0) result.push(index - size);
+    if (row < size - 1) result.push(index + size);
+    if (col > 0) result.push(index - 1);
+    if (col < size - 1) result.push(index + 1);
+    return result;
+  }
+
+  function isSolved() {
+    for (var i = 0; i < tileCount; i++) {
+      if (tiles[i] !== i + 1) return false;
+    }
+    return tiles[tileCount] === 0;
+  }
+
   function shuffle() {
     tiles = [];
     for (var i = 0; i < tileCount; i++) {
@@ -34,24 +56,6 @@ function init(container) {
     if (isSolved()) {
       shuffle();
     }
-  }
-
-  function getNeighbors(index) {
-    var row = Math.floor(index / size);
-    var col = index % size;
-    var result = [];
-    if (row > 0) result.push(index - size);
-    if (row < size - 1) result.push(index + size);
-    if (col > 0) result.push(index - 1);
-    if (col < size - 1) result.push(index + 1);
-    return result;
-  }
-
-  function isSolved() {
-    for (var i = 0; i < tileCount; i++) {
-      if (tiles[i] !== i + 1) return false;
-    }
-    return tiles[tileCount] === 0;
   }
 
   function render() {
@@ -80,6 +84,7 @@ function init(container) {
 
   function tryMove(index) {
     if (isWin) return;
+    if (index < 0 || index >= tiles.length) return;
     if (tiles[index] === 0) return;
     var neighbors = getNeighbors(emptyIndex);
     if (neighbors.indexOf(index) === -1) return;
@@ -127,10 +132,8 @@ function init(container) {
     }
   }
 
-  container.addEventListener('keydown', handleKeyDown);
-  container.setAttribute('tabindex', '0');
-  container.style.outline = 'none';
   restartBtn.addEventListener('click', reset);
+  document.addEventListener('keydown', handleKeyDown);
 
   reset();
 }
