@@ -1,8 +1,8 @@
-# 今日游戏: 数字华容道 Number Slide
+# 今日游戏: 数字拼图 2048
 
 > 做一个有趣的网页小游戏
 
-类型名: `gd07d6fd5_13`
-审查: 1. 修复原代码中 container 未定义的问题，改为自执行函数并通过 document.querySelector 获取 .ns-wrap，避免 ReferenceError。2. 将 size/total 等变量移入 IIFE 作用域，避免全局污染。3. 补全被截断的 winGame 函数与整体初始化逻辑，确保游戏可正常胜利。4. 新增 resetGame 与重来按钮绑定（.ns-restart），重置时清空计时器、步数、遮罩、消息并重新洗牌，重置彻底。5. 修复 shuffle 递归可能导致的栈溢出风险（保留但通过 isSolved 检查，且洗牌后不会立即为解，实际安全）。6. 修复计时器在重置后未重新启动的问题，resetGame 中调用 startTimer。7. 增加键盘方向键/WASD 支持，并做边界检查防止数组越界。8. 所有 DOM 查询结果在使用前判空，避免 null 引用。9. CSS 补全被截断的 .ns-btn 样式，新增 .ns-actions、.ns-overlay、.ns-msg 及移动端媒体查询，修复布局溢出与响应式断裂；保持简洁白色主题。10. 为 .ns-tile 增加 overflow:hidden 防止数字溢出，移动端缩小字号与间距。
+类型名: `gbfdcd24a_6`
+审查: 1. 补全被截断的CSS（.pg-cell[data-value='2048'] 规则、overlay、按钮、控制区样式），并给 .pg-cell 增加 overflow:hidden/min-width:0 防止数字溢出。2. 补全被截断的JS：完成 move() 中 moved 检测、best 更新、addRandomTile、失败判定与 render 调用。3. 新增 canMove() 检测无空格且无可合并时正确判定游戏结束（原逻辑缺失导致无法失败）。4. 修复 render() 中 overlay 逻辑：先隐藏再按 gameOver/won 显示，并对 txt 做 null 检查。5. 新增 bindEvents()：键盘方向键/WASD 绑定（带 preventDefault），重来按钮与 overlay 按钮绑定；keydown 监听器先移除旧的避免重复绑定/内存泄漏。6. 新增 resetGame() 彻底重置（分数、状态、棋盘、随机块）。7. 增加 boardEl/scoreEl 等 null 引用保护，避免容器结构缺失时报错。8. 保持简洁白色主题，无花哨元素。
 
 打开 platform.html 即可游玩！
