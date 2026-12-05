@@ -1,8 +1,8 @@
-# 今日游戏: 数字拼图 2048
+# 今日游戏: 数字连连看 Number Connect
 
 > 做一个有趣的网页小游戏
 
-类型名: `gbfdcd24a_6`
-审查: 1. 补全被截断的CSS（.pg-cell[data-value='2048'] 规则、overlay、按钮、控制区样式），并给 .pg-cell 增加 overflow:hidden/min-width:0 防止数字溢出。2. 补全被截断的JS：完成 move() 中 moved 检测、best 更新、addRandomTile、失败判定与 render 调用。3. 新增 canMove() 检测无空格且无可合并时正确判定游戏结束（原逻辑缺失导致无法失败）。4. 修复 render() 中 overlay 逻辑：先隐藏再按 gameOver/won 显示，并对 txt 做 null 检查。5. 新增 bindEvents()：键盘方向键/WASD 绑定（带 preventDefault），重来按钮与 overlay 按钮绑定；keydown 监听器先移除旧的避免重复绑定/内存泄漏。6. 新增 resetGame() 彻底重置（分数、状态、棋盘、随机块）。7. 增加 boardEl/scoreEl 等 null 引用保护，避免容器结构缺失时报错。8. 保持简洁白色主题，无花哨元素。
+类型名: `ga896ad33`
+审查: 1) 修复 ncCanConnect 被截断且逻辑不完整的问题，补全同行/同列/单拐点/双拐点连通判定，并加入 null 与越界保护。2) 修复 ncRender 中空单元格同时被加 nc-empty 和 nc-matched 的冲突，统一为空单元格只加 nc-empty，并在 CSS 中给 nc-empty 加 pointer-events:none。3) 增加 ncLocked 锁与 ncWrongTimer，防止错误配对动画期间继续点击导致状态错乱，并在重开时清理定时器，避免内存泄漏/竞态。4) 修复 ncHandleClick 中 ncSelected.length===2 时仍可点击的边界问题，改为 >=2 拦截。5) 补全被截断的 CSS（nc-shake 的 transform 与 nc-pop 关键帧），并给 header/cell 加 box-sizing 防止溢出。6) 确保重来按钮绑定 ncInit，重置分数、步数、选中、锁定、消息与定时器，重置彻底。7) 保持简洁白色主题，无花哨元素。
 
 打开 platform.html 即可游玩！
