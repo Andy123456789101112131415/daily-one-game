@@ -1,4 +1,5 @@
 function init_gd07d6fd5_16(container) {
+const container = document.querySelector('.ns-game-container');
 const size = 4;
 let board = [];
 let emptyPos = { row: size-1, col: size-1 };
@@ -11,6 +12,7 @@ const boardEl = container.querySelector('.ns-board');
 const movesEl = container.querySelector('#ns-moves');
 const timeEl = container.querySelector('#ns-time');
 const winMsgEl = container.querySelector('.ns-win-message');
+const refreshBtn = container.querySelector('.ns-btn-refresh');
 
 function initBoard() {
   board = [];
@@ -25,7 +27,6 @@ function initBoard() {
 }
 
 function shuffleBoard() {
-  const totalTiles = size * size - 1;
   const shuffleMoves = 200;
   let lastDir = null;
   for (let i = 0; i < shuffleMoves; i++) {
@@ -106,81 +107,51 @@ function onTileClick(e) {
   if (gameWon) return;
   const row = parseInt(e.currentTarget.dataset.row);
   const col = parseInt(e.currentTarget.dataset.col);
-  tryMove(row, col);
-}
-
-function tryMove(row, col) {
-  if (gameWon) return;
-  const dr = Math.abs(row - emptyPos.row);
-  const dc = Math.abs(col - emptyPos.col);
-  if ((dr === 1 && dc === 0) || (dr === 0 && dc === 1)) {
+  if (isAdjacent(row, col, emptyPos.row, emptyPos.col)) {
     swapTiles(row, col, emptyPos.row, emptyPos.col);
     emptyPos = { row, col };
     moves++;
-    movesEl.textContent = moves;
+    updateStats();
     renderBoard();
     if (isSolved()) {
-      winGame();
+      gameWon = true;
+      clearInterval(timer);
+      winMsgEl.textContent = '恭喜你，完成了！';
     }
   }
 }
 
-function winGame() {
-  gameWon = true;
-  clearInterval(timer);
-  winMsgEl.textContent = `恭喜！你完成了！步数: ${moves}，时间: ${formatTime(seconds)}`;
-  winMsgEl.classList.add('show');
-  container.querySelectorAll('.ns-tile').forEach(t => {
-    if (t.textContent) t.classList.add('ns-tile-correct');
-  });
+function isAdjacent(r1, c1, r2, c2) {
+  return (Math.abs(r1 - r2) + Math.abs(c1 - c2)) === 1;
 }
 
-function formatTime(sec) {
-  const m = Math.floor(sec / 60);
-  const s = sec % 60;
-  return `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+function updateStats() {
+  movesEl.textContent = moves;
+  timeEl.textContent = seconds;
 }
 
 function startTimer() {
   clearInterval(timer);
-  seconds = 0;
-  timeEl.textContent = formatTime(seconds);
   timer = setInterval(() => {
     seconds++;
-    timeEl.textContent = formatTime(seconds);
+    updateStats();
   }, 1000);
 }
 
 function resetGame() {
+  clearInterval(timer);
   gameWon = false;
   moves = 0;
-  movesEl.textContent = '0';
-  winMsgEl.classList.remove('show');
+  seconds = 0;
   winMsgEl.textContent = '';
   initBoard();
   shuffleBoard();
   renderBoard();
+  updateStats();
   startTimer();
 }
 
-function handleKeyDown(e) {
-  if (gameWon) return;
-  const key = e.key;
-  let targetRow = emptyPos.row;
-  let targetCol = emptyPos.col;
-  if (key === 'ArrowUp') targetRow = emptyPos.row + 1;
-  else if (key === 'ArrowDown') targetRow = emptyPos.row - 1;
-  else if (key === 'ArrowLeft') targetCol = emptyPos.col + 1;
-  else if (key === 'ArrowRight') targetCol = emptyPos.col - 1;
-  else return;
-  if (targetRow >= 0 && targetRow < size && targetCol >= 0 && targetCol < size) {
-    e.preventDefault();
-    tryMove(targetRow, targetCol);
-  }
-}
-
-container.querySelector('.ns-btn-refresh').addEventListener('click', resetGame);
-document.addEventListener('keydown', handleKeyDown);
-
+// 初始化
 resetGame();
+refreshBtn.addEventListener('click', resetGame);
 }

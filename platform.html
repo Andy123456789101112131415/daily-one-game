@@ -654,7 +654,6 @@ body{margin:0;padding:0;background:#f8f9fc;font-family:'Segoe UI',system-ui,-app
 /* === gd07d6fd5_15 === */
 .ns-game{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:#f8f9fc;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;box-sizing:border-box;margin:0}.ns-header{display:flex;justify-content:space-between;align-items:center;width:100%;max-width:400px;margin-bottom:16px;background:#ffffff;border:1px solid #e2e8f0;border-radius:12px;padding:12px 20px;box-shadow:0 2px 8px rgba(0,0,0,0.04);box-sizing:border-box}.ns-score{font-size:16px;color:#1e293b;font-weight:600}.ns-score span{color:#7c3aed;font-size:20px;margin-left:4px}.ns-moves{font-size:14px;color:#64748b}.ns-moves span{color:#1e293b;font-weight:600}.ns-board{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);gap:6px;background:#ffffff;border:1px solid #e2e8f0;border-radius:16px;padding:12px;box-shadow:0 4px 16px rgba(0,0,0,0.06);width:100%;max-width:380px;aspect-ratio:1/1;box-sizing:border-box;touch-action:manipulation;user-select:none}.ns-tile{display:flex;align-items:center;justify-content:center;border-radius:10px;font-size:clamp(16px,5vw,28px);font-weight:700;color:#ffffff;cursor:pointer;transition:transform 0.15s ease,background 0.2s ease,box-shadow 0.2s ease;box-shadow:0 2px 4px rgba(0,0,0,0.08);user-select:none;-webkit-tap-highlight-color:transparent;min-width:0;min-height:0;overflow:hidden}.ns-tile:hover{transform:scale(1.03);box-shadow:0 4px 8px rgba(0,0,0,0.12)}.ns-tile:active{transform:scale(0.96)}.ns-tile.ns-empty{background:transparent;box-shadow:none;cursor:default;pointer-events:none}.ns-tile.ns-correct{box-shadow:0 0 0 2px #10b981,0 2px 4px rgba(0,0,0,0.08)}.ns-tile.ns-shake{animation:ns-shake 0.3s ease}@keyframes ns-shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}.ns-controls{display:flex;gap:12px;margin-top:16px}.ns-btn{font-family:inherit;font-size:15px;font-weight:600;padding:10px 24px;border-radius:10px;border:none;cursor:pointer;transition:background 0.2s,transform 0.1s;background:#7c3aed;color:#ffffff;box-shadow:0 2px 6px rgba(124,58,237,0.3)}.ns-btn:hover{background:#6d28d9}.ns-btn:active{transform:scale(0.96)}.ns-btn.ns-secondary{background:#ffffff;color:#1e293b;border:1px solid #e2e8f0;box-shadow:0 2px 6px rgba(0,0,0,0.06)}.ns-btn.ns-secondary:hover{background:#f1f5f9}.ns-msg{margin-top:12px;min-height:24px;font-size:16px;font-weight:600;color:#10b981;text-align:center}.ns-footer{margin-top:8px;font-size:13px;color:#94a3b8;text-align:center}
 /* === gd07d6fd5_16 === */
-/* Number Slide 样式 */
 .ns-game-container {
   font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
   background: #f8f9fc;
@@ -753,63 +752,31 @@ body{margin:0;padding:0;background:#f8f9fc;font-family:'Segoe UI',system-ui,-app
   border-color: #cbd5e1;
 }
 .ns-tile:active {
-  transform: scale(0.96);
+  transform: scale(0.98);
 }
 .ns-tile-empty {
   background: transparent;
   box-shadow: none;
   cursor: default;
-  border: none;
+  border-color: transparent;
 }
 .ns-tile-empty:hover {
   background: transparent;
-  border: none;
+  border-color: transparent;
 }
 .ns-tile-correct {
   background: #f0fdf4;
-  color: #10b981;
-  border-color: #a7f3d0;
+  color: #166534;
 }
 .ns-win-message {
   text-align: center;
   font-size: 18px;
   font-weight: 600;
-  color: #10b981;
+  color: #16a34a;
   margin-top: 10px;
-  opacity: 0;
-  transition: opacity 0.3s;
+  min-height: 28px;
 }
-.ns-win-message.show {
-  opacity: 1;
-}
-.ns-footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 14px;
-  color: #64748b;
-}
-.ns-hint {
-  font-size: 13px;
-  color: #94a3b8;
-}
-@media (max-width: 480px) {
-  .ns-game-container {
-    padding: 12px;
-  }
-  .ns-board {
-    gap: 6px;
-    padding: 6px;
-  }
-  .ns-stats {
-    gap: 12px;
-    font-size: 14px;
-  }
-  .ns-btn {
-    padding: 6px 12px;
-    font-size: 13px;
-  }
-}
+
 /* === gd07d6fd5_2 === */
 *{margin:0;padding:0;box-sizing:border-box}.ns-wrap{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:#f8f9fc;color:#1e293b;padding:16px;min-height:100%;display:flex;flex-direction:column;align-items:center;gap:12px}.ns-head{width:100%;max-width:420px;display:flex;justify-content:space-between;align-items:center}.ns-stats{display:flex;gap:14px}.ns-stat{text-align:center}.ns-stat b{display:block;font-size:20px;color:#7c3aed}.ns-stat span{font-size:11px;color:#64748b}.ns-btn{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:8px 16px;font-size:14px;color:#1e293b;cursor:pointer;font-family:inherit;transition:.15s;font-weight:600}.ns-btn:hover{border-color:#7c3aed;color:#7c3aed}.ns-btn:active{transform:scale(.96)}.ns-board{display:grid;gap:6px;background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:8px;box-shadow:0 2px 8px rgba(30,41,59,.06);touch-action:manipulation}.ns-tile{border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:700;cursor:pointer;user-select:none;transition:background .12s,transform .08s;background:#7c3aed;color:#fff;border:1px solid #6d28d9}.ns-tile:hover{background:#6d28d9}.ns-tile:active{transform:scale(.94)}.ns-tile.ns-ok{background:#10b981;border-color:#059669}.ns-tile.ns-ok:hover{background:#059669}.ns-empty{background:#f1f5f9;border:1px dashed #e2e8f0;cursor:default}.ns-win{position:fixed;inset:0;background:rgba(248,249,252,.92);display:flex;align-items:center;justify-content:center;z-index:99;flex-direction:column;gap:14px}.ns-win-card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:28px 36px;text-align:center;box-shadow:0 8px 30px rgba(124,58,237,.15);animation:nsPop .35s ease}.ns-win-card h2{color:#7c3aed;font-size:22px;margin-bottom:6px}.ns-win-card p{color:#64748b;font-size:13px;margin-bottom:16px}.ns-win .ns-btn{background:#7c3aed;color:#fff;border-color:#7c3aed}.ns-win .ns-btn:hover{background:#6d28d9}@keyframes nsPop{0%{transform:scale(.8);opacity:0}100%{transform:scale(1);opacity:1}}@media(max-width:480px){.ns-stat b{font-size:17px}.ns-tile{font-size:18px!important}}
 /* === gd07d6fd5_3 === */
@@ -10509,6 +10476,7 @@ resetGame();
 }
 // === gd07d6fd5_16 ===
 function init_gd07d6fd5_16(container) {
+const container = document.querySelector('.ns-game-container');
 const size = 4;
 let board = [];
 let emptyPos = { row: size-1, col: size-1 };
@@ -10521,6 +10489,7 @@ const boardEl = container.querySelector('.ns-board');
 const movesEl = container.querySelector('#ns-moves');
 const timeEl = container.querySelector('#ns-time');
 const winMsgEl = container.querySelector('.ns-win-message');
+const refreshBtn = container.querySelector('.ns-btn-refresh');
 
 function initBoard() {
   board = [];
@@ -10535,7 +10504,6 @@ function initBoard() {
 }
 
 function shuffleBoard() {
-  const totalTiles = size * size - 1;
   const shuffleMoves = 200;
   let lastDir = null;
   for (let i = 0; i < shuffleMoves; i++) {
@@ -10616,83 +10584,53 @@ function onTileClick(e) {
   if (gameWon) return;
   const row = parseInt(e.currentTarget.dataset.row);
   const col = parseInt(e.currentTarget.dataset.col);
-  tryMove(row, col);
-}
-
-function tryMove(row, col) {
-  if (gameWon) return;
-  const dr = Math.abs(row - emptyPos.row);
-  const dc = Math.abs(col - emptyPos.col);
-  if ((dr === 1 && dc === 0) || (dr === 0 && dc === 1)) {
+  if (isAdjacent(row, col, emptyPos.row, emptyPos.col)) {
     swapTiles(row, col, emptyPos.row, emptyPos.col);
     emptyPos = { row, col };
     moves++;
-    movesEl.textContent = moves;
+    updateStats();
     renderBoard();
     if (isSolved()) {
-      winGame();
+      gameWon = true;
+      clearInterval(timer);
+      winMsgEl.textContent = '恭喜你，完成了！';
     }
   }
 }
 
-function winGame() {
-  gameWon = true;
-  clearInterval(timer);
-  winMsgEl.textContent = `恭喜！你完成了！步数: ${moves}，时间: ${formatTime(seconds)}`;
-  winMsgEl.classList.add('show');
-  container.querySelectorAll('.ns-tile').forEach(t => {
-    if (t.textContent) t.classList.add('ns-tile-correct');
-  });
+function isAdjacent(r1, c1, r2, c2) {
+  return (Math.abs(r1 - r2) + Math.abs(c1 - c2)) === 1;
 }
 
-function formatTime(sec) {
-  const m = Math.floor(sec / 60);
-  const s = sec % 60;
-  return `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+function updateStats() {
+  movesEl.textContent = moves;
+  timeEl.textContent = seconds;
 }
 
 function startTimer() {
   clearInterval(timer);
-  seconds = 0;
-  timeEl.textContent = formatTime(seconds);
   timer = setInterval(() => {
     seconds++;
-    timeEl.textContent = formatTime(seconds);
+    updateStats();
   }, 1000);
 }
 
 function resetGame() {
+  clearInterval(timer);
   gameWon = false;
   moves = 0;
-  movesEl.textContent = '0';
-  winMsgEl.classList.remove('show');
+  seconds = 0;
   winMsgEl.textContent = '';
   initBoard();
   shuffleBoard();
   renderBoard();
+  updateStats();
   startTimer();
 }
 
-function handleKeyDown(e) {
-  if (gameWon) return;
-  const key = e.key;
-  let targetRow = emptyPos.row;
-  let targetCol = emptyPos.col;
-  if (key === 'ArrowUp') targetRow = emptyPos.row + 1;
-  else if (key === 'ArrowDown') targetRow = emptyPos.row - 1;
-  else if (key === 'ArrowLeft') targetCol = emptyPos.col + 1;
-  else if (key === 'ArrowRight') targetCol = emptyPos.col - 1;
-  else return;
-  if (targetRow >= 0 && targetRow < size && targetCol >= 0 && targetCol < size) {
-    e.preventDefault();
-    tryMove(targetRow, targetCol);
-  }
-}
-
-container.querySelector('.ns-btn-refresh').addEventListener('click', resetGame);
-document.addEventListener('keydown', handleKeyDown);
-
+// 初始化
 resetGame();
+refreshBtn.addEventListener('click', resetGame);
 }
 // === gd07d6fd5_2 ===
 function init_gd07d6fd5_2(container) {
