@@ -7,6 +7,7 @@ function initGame(container) {
   let startTime = null;
   let timerInterval = null;
   let gameWon = false;
+  let tileEls = [];
 
   const boardEl = document.createElement('div');
   boardEl.className = 'ns-board';
@@ -32,26 +33,27 @@ function initGame(container) {
   const restartBtn = controlsEl.querySelector('#ns-restart');
 
   function shuffle() {
-    tiles = Array.from({ length: size * size }, (_, i) => i);
+    tiles = Array.from({ length: size * size }, (_, i) => i + 1);
+    tiles[tiles.length - 1] = 0;
     do {
       for (let i = tiles.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [tiles[i], tiles[j]] = [tiles[j], tiles[i]];
       }
     } while (!isSolvable() || isSolved());
-    emptyIndex = tiles.indexOf(size * size - 1);
+    emptyIndex = tiles.indexOf(0);
   }
 
   function isSolvable() {
     let inversions = 0;
-    const arr = tiles.filter(v => v !== size * size - 1);
+    const arr = tiles.filter(v => v !== 0);
     for (let i = 0; i < arr.length; i++) {
       for (let j = i + 1; j < arr.length; j++) {
         if (arr[i] > arr[j]) inversions++;
       }
     }
     if (size % 2 === 1) return inversions % 2 === 0;
-    const emptyRow = Math.floor(tiles.indexOf(size * size - 1) / size);
+    const emptyRow = Math.floor(tiles.indexOf(0) / size);
     return (inversions + emptyRow) % 2 === 1;
   }
 
@@ -59,98 +61,22 @@ function initGame(container) {
     for (let i = 0; i < tiles.length - 1; i++) {
       if (tiles[i] !== i + 1) return false;
     }
-    return tiles[tiles.length - 1] === size * size - 1;
+    return tiles[tiles.length - 1] === 0;
   }
 
-  function renderBoard() {
-    const tileSize = Math.min(80, Math.floor((container.clientWidth - 40) / size) - 8);
-    boardEl.style.gridTemplateColumns = `repeat(${size}, ${tileSize}px)`;
-    boardEl.innerHTML = '';
-    tiles.forEach((val, idx) => {
-      const tileEl = document.createElement('div');
-      tileEl.className = 'ns-tile' + (val === size * size - 1 ? ' empty' : '');
-      tileEl.style.width = tileSize + 'px';
-      tileEl.style.height = tileSize + 'px';
-      tileEl.dataset.val = val + 1;
-      tileEl.textContent = val === size * size - 1 ? '' : val + 1;
-      if (val !== size * size - 1) {
-        tileEl.addEventListener('click', () => moveTile(idx));
-      }
-      boardEl.appendChild(tileEl);
-    });
-  }
-
-  function moveTile(index) {
-    if (gameWon) return;
-    const row = Math.floor(index / size);
-    const col = index % size;
-    const emptyRow = Math.floor(emptyIndex / size);
-    const emptyCol = emptyIndex % size;
-    if (Math.abs(row - emptyRow) + Math.abs(col - emptyCol) === 1) {
-      [tiles[index], tiles[emptyIndex]] = [tiles[emptyIndex], tiles[index]];
-      emptyIndex = index;
-      moves++;
-      movesSpan.textContent = moves;
-      if (!startTime) startTimer();
-      renderBoard();
-      if (isSolved()) {
-        gameWon = true;
-        stopTimer();
-        messageEl.textContent = '🎉 恭喜！你完成了！';
-        messageEl.className = 'ns-message win';
-        setTimeout(() => messageEl.classList.remove('win'), 600);
-      }
-    } else {
-      messageEl.textContent = '只能滑动相邻的方块';
-      messageEl.className = 'ns-message hint';
-      setTimeout(() => {
-        if (!gameWon) {
-          messageEl.textContent = '点击数字或使用方向键滑动方块';
-          messageEl.className = 'ns-message';
-        }
-      }, 1500);
-    }
-  }
-
-  function moveEmpty(direction) {
-    if (gameWon) return;
-    const emptyRow = Math.floor(emptyIndex / size);
-    const emptyCol = emptyIndex % size;
-    let targetRow = emptyRow;
-    let targetCol = emptyCol;
-    switch (direction) {
-      case 'up': targetRow = emptyRow - 1; break;
-      case 'down': targetRow = emptyRow + 1; break;
-      case 'left': targetCol = emptyCol - 1; break;
-      case 'right': targetCol = emptyCol + 1; break;
-    }
-    if (targetRow >= 0 && targetRow < size && targetCol >= 0 && targetCol < size) {
-      const targetIndex = targetRow * size + targetCol;
-      moveTile(targetIndex);
-    }
-  }
-
-  function handleKeydown(e) {
-    if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) {
-      e.preventDefault();
-    }
-    switch (e.key) {
-      case 'ArrowUp': moveEmpty('down'); break;
-      case 'ArrowDown': moveEmpty('up'); break;
-      case 'ArrowLeft': moveEmpty('right'); break;
-      case 'ArrowRight': moveEmpty('left'); break;
-    }
+  function formatTime(ms) {
+    const total = Math.floor(ms / 1000);
+    const m = String(Math.floor(total / 60)).padStart(2, '0');
+    const s = String(total % 60).padStart(2, '0');
+    return m + ':' + s;
   }
 
   function startTimer() {
-    if (timerInterval) clearInterval(timerInterval);
+    if (timerInterval) return;
     startTime = Date.now();
     timerInterval = setInterval(() => {
-      const elapsed = Math.floor((Date.now() - startTime) / 1000);
-      const mins = String(Math.floor(elapsed / 60)).padStart(2, '0');
-      const secs = String(elapsed % 60).padStart(2, '0');
-      timeSpan.textContent = `${mins}:${secs}`;
-    }, 1000);
+      timeSpan.textContent = formatTime(Date.now() - startTime);
+    }, 250);
   }
 
   function stopTimer() {
@@ -160,25 +86,103 @@ function initGame(container) {
     }
   }
 
-  function resetGame() {
+  function render() {
+    boardEl.style.gridTemplateColumns = 'repeat(' + size + ', 1fr)';
+    boardEl.innerHTML = '';
+    tileEls = [];
+    for (let i = 0; i < tiles.length; i++) {
+      const val = tiles[i];
+      const el = document.createElement('div');
+      el.className = 'ns-tile' + (val === 0 ? ' empty' : '');
+      if (val !== 0) {
+        el.dataset.val = String(val);
+        el.textContent = String(val);
+      }
+      el.dataset.index = String(i);
+      boardEl.appendChild(el);
+      tileEls.push(el);
+    }
+  }
+
+  function updateStats() {
+    movesSpan.textContent = String(moves);
+  }
+
+  function tryMove(index) {
+    if (gameWon) return;
+    if (index < 0 || index >= tiles.length) return;
+    const r = Math.floor(index / size);
+    const c = index % size;
+    const er = Math.floor(emptyIndex / size);
+    const ec = emptyIndex % size;
+    if (Math.abs(r - er) + Math.abs(c - ec) !== 1) return;
+    tiles[emptyIndex] = tiles[index];
+    tiles[index] = 0;
+    emptyIndex = index;
+    moves++;
+    updateStats();
+    if (!startTime) startTimer();
+    render();
+    if (isSolved()) {
+      gameWon = true;
+      stopTimer();
+      messageEl.textContent = '🎉 恭喜完成！步数：' + moves + '，用时：' + timeSpan.textContent;
+      messageEl.classList.add('win');
+    }
+  }
+
+  function handleBoardClick(e) {
+    const target = e.target.closest('.ns-tile');
+    if (!target || !boardEl.contains(target)) return;
+    const idx = parseInt(target.dataset.index, 10);
+    if (Number.isNaN(idx)) return;
+    tryMove(idx);
+  }
+
+  function handleKeydown(e) {
+    if (gameWon) return;
+    const er = Math.floor(emptyIndex / size);
+    const ec = emptyIndex % size;
+    let target = -1;
+    if (e.key === 'ArrowUp') {
+      if (er + 1 < size) target = (er + 1) * size + ec;
+    } else if (e.key === 'ArrowDown') {
+      if (er - 1 >= 0) target = (er - 1) * size + ec;
+    } else if (e.key === 'ArrowLeft') {
+      if (ec + 1 < size) target = er * size + (ec + 1);
+    } else if (e.key === 'ArrowRight') {
+      if (ec - 1 >= 0) target = er * size + (ec - 1);
+    } else {
+      return;
+    }
+    e.preventDefault();
+    if (target >= 0) tryMove(target);
+  }
+
+  function reset() {
     stopTimer();
     gameWon = false;
     moves = 0;
-    movesSpan.textContent = '0';
+    startTime = null;
+    updateStats();
     timeSpan.textContent = '00:00';
     messageEl.textContent = '点击数字或使用方向键滑动方块';
-    messageEl.className = 'ns-message';
+    messageEl.classList.remove('win');
     shuffle();
-    renderBoard();
-    startTime = null;
+    render();
   }
 
-  restartBtn.addEventListener('click', resetGame);
-  container.addEventListener('keydown', handleKeydown);
-  container.setAttribute('tabindex', '0');
-  container.style.outline = 'none';
+  boardEl.addEventListener('click', handleBoardClick);
+  document.addEventListener('keydown', handleKeydown);
+  restartBtn.addEventListener('click', reset);
 
-  resetGame();
-  container.focus();
+  reset();
+
+  return function destroy() {
+    stopTimer();
+    boardEl.removeEventListener('click', handleBoardClick);
+    document.removeEventListener('keydown', handleKeydown);
+    restartBtn.removeEventListener('click', reset);
+  };
 }
 }
