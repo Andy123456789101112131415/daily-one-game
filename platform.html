@@ -155,14 +155,10 @@ body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background
 .mf-front{background:#ffffff;border:2px solid #c7d2fe;transform:rotateY(180deg);font-size:26px;font-weight:700;}
 .mf-card.mf-matched .mf-front{border-color:#10b981;background:#ecfdf5;animation:mfPop .4s ease;}
 .mf-card.mf-wrong .mf-front{border-color:#ef4444;background:#fef2f2;animation:mfShake .4s ease;}
-@keyframes mfPop{0%{transform:rotateY(180deg) scale(1);}50%{transform:rotateY(180deg) scale(1.12);}100%{transform:rotateY(180deg) scale(1);}}
-@keyframes mfShake{0%,100%{transform:rotateY(180deg) translateX(0);}25%{transform:rotateY(180deg) translateX(-5px);}75%{transform:rotateY(180deg) translateX(5px);}}
-.mf-overlay{position:absolute;inset:0;background:rgba(248,249,252,.92);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:5;animation:mfFade .3s ease;}
-@keyframes mfFade{from{opacity:0;}to{opacity:1;}}
-.mf-overlay h3{margin:0;font-size:24px;color:#1e293b;}
-.mf-overlay p{margin:0;color:#64748b;font-size:14px;}
-.mf-overlay .mf-score{font-size:34px;font-weight:700;color:#10b981;}
-@media(max-width:480px){.mf-stat{min-width:66px;padding:6px 8px;}.mf-stat b{font-size:15px;}.mf-front{font-size:20px;}.mf-board{gap:7px;}}
+@keyframes mfPop{0%{transform:rotateY(180deg) scale(1);}50%{transform:rotateY(180deg) scale(1.08);}100%{transform:rotateY(180deg) scale(1);}}
+@keyframes mfShake{0%,100%{transform:rotateY(180deg) translateX(0);}25%{transform:rotateY(180deg) translateX(-4px);}75%{transform:rotateY(180deg) translateX(4px);}}
+.mf-win{margin-top:14px;padding:12px;border-radius:10px;background:#ecfdf5;border:1px solid #10b981;color:#065f46;font-weight:600;text-align:center;}
+@media (max-width:480px){#mf-game{padding:12px;}.mf-stat{min-width:64px;padding:6px 10px;}.mf-front{font-size:20px;}.mf-board{gap:8px;}}
 /* === g185dd181 === */
 .mm-card { background: #fff; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); border: 1px solid #e2e8f0; padding: 20px; max-width: 640px; margin: 0 auto; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; color: #1e293b; }
 .mm-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
@@ -3981,7 +3977,10 @@ function init_g18303d5c(container) {
 }
 // === g18303d5c_2 ===
 function init_g18303d5c_2(container) {
-var COLS = 4;
+(function(){
+  var container = document.getElementById('mf-game');
+  if(!container) return;
+  var COLS = 4;
   var ROWS = 4;
   var ICONS = ['A','B','C','D','E','F','G','H'];
   var COLORS = ['#7c3aed','#06b6d4','#10b981','#f59e0b','#ef4444','#3b82f6','#ec4899','#8b5cf6'];
@@ -3996,13 +3995,15 @@ var COLS = 4;
       '</div>' +
       '<button class="mf-btn" id="mf-restart" type="button">\u21bb 重新开始</button>' +
     '</div>' +
-    '<div class="mf-board" id="mf-board"></div>';
+    '<div class="mf-board" id="mf-board"></div>' +
+    '<div class="mf-win" id="mf-win" style="display:none;"></div>';
 
   var boardEl = container.querySelector('#mf-board');
   var movesEl = container.querySelector('#mf-moves');
   var pairsEl = container.querySelector('#mf-pairs');
   var timeEl = container.querySelector('#mf-time');
   var restartBtn = container.querySelector('#mf-restart');
+  var winEl = container.querySelector('#mf-win');
 
   function shuffle(arr){
     var a = arr.slice(), i, j, t;
@@ -4042,7 +4043,7 @@ var COLS = 4;
     if(state.lock || state.won) return;
     if(cardEl.classList.contains('mf-flipped') || cardEl.classList.contains('mf-matched')) return;
     var idx = parseInt(cardEl.getAttribute('data-index'), 10);
-    if(isNaN(idx)) return;
+    if(isNaN(idx) || idx < 0 || idx >= state.cards.length) return;
     if(!state.timer && state.moves === 0 && state.matched === 0) startTimer();
 
     cardEl.classList.add('mf-flipped');
@@ -4065,61 +4066,57 @@ var COLS = 4;
         if(secondEl) secondEl.classList.add('mf-matched');
         state.matched++;
         updateStats();
-        state.first = null; state.second = null; state.lock = false;
-        if(state.matched === ICONS.length) winGame();
-      }, 300);
+        state.first = null;
+        state.second = null;
+        state.lock = false;
+        if(state.matched === ICONS.length){
+          state.won = true;
+          stopTimer();
+          winEl.style.display = 'block';
+          winEl.textContent = '\uD83C\uDF89 恭喜通关！用时 ' + state.elapsed + ' 秒，共 ' + state.moves + ' 步';
+        }
+      }, 350);
     } else {
       state.lock = true;
-      setTimeout(function(){
-        if(firstEl) firstEl.classList.add('mf-wrong');
-        if(secondEl) secondEl.classList.add('mf-wrong');
-      }, 250);
+      if(firstEl) firstEl.classList.add('mf-wrong');
+      if(secondEl) secondEl.classList.add('mf-wrong');
       setTimeout(function(){
         if(firstEl){ firstEl.classList.remove('mf-flipped','mf-wrong'); }
         if(secondEl){ secondEl.classList.remove('mf-flipped','mf-wrong'); }
-        state.first = null; state.second = null; state.lock = false;
-      }, 900);
+        state.first = null;
+        state.second = null;
+        state.lock = false;
+      }, 700);
     }
   }
 
-  function winGame(){
-    state.won = true;
-    stopTimer();
-    var bonus = Math.max(0, 200 - state.moves * 5 - state.elapsed * 2);
-    var overlay = document.createElement('div');
-    overlay.className = 'mf-overlay';
-    overlay.innerHTML =
-      '<h3>\u2713 全部配对成功</h3>' +
-      '<div class="mf-score">' + bonus + ' 分</div>' +
-      '<p>步数 ' + state.moves + ' \u00b7 用时 ' + state.elapsed + 's</p>' +
-      '<button class="mf-btn mf-alt" type="button">再来一局</button>';
-    var again = overlay.querySelector('button');
-    again.addEventListener('click', function(){ resetGame(); });
-    container.appendChild(overlay);
-  }
-
-  function render(){
-    boardEl.style.gridTemplateColumns = 'repeat(' + COLS + ', minmax(0, 1fr))';
+  function renderBoard(){
     boardEl.innerHTML = '';
+    boardEl.style.gridTemplateColumns = 'repeat(' + COLS + ', minmax(0, 1fr))';
     var i, card, el;
     for(i = 0; i < state.cards.length; i++){
       card = state.cards[i];
       el = document.createElement('div');
       el.className = 'mf-card';
       el.setAttribute('data-index', String(i));
+      el.setAttribute('role', 'button');
+      el.setAttribute('tabindex', '0');
+      el.setAttribute('aria-label', '卡片 ' + (i + 1));
       el.innerHTML =
         '<div class="mf-face mf-back"></div>' +
         '<div class="mf-face mf-front" style="color:' + card.color + '">' + card.icon + '</div>';
-      el.addEventListener('click', (function(node){
-        return function(){ onCardClick(node); };
-      })(el));
+      el.addEventListener('click', function(ev){ onCardClick(ev.currentTarget); });
+      el.addEventListener('keydown', function(ev){
+        if(ev.key === 'Enter' || ev.key === ' ' || ev.key === 'Spacebar'){
+          ev.preventDefault();
+          onCardClick(ev.currentTarget);
+        }
+      });
       boardEl.appendChild(el);
     }
   }
 
   function resetGame(){
-    var old = container.querySelector('.mf-overlay');
-    if(old && old.parentNode) old.parentNode.removeChild(old);
     stopTimer();
     state.cards = buildDeck();
     state.first = null;
@@ -4127,22 +4124,20 @@ var COLS = 4;
     state.lock = false;
     state.moves = 0;
     state.matched = 0;
+    state.startTime = 0;
     state.elapsed = 0;
     state.won = false;
-    movesEl.textContent = '0';
-    pairsEl.textContent = '0/' + ICONS.length;
     timeEl.textContent = '0s';
-    render();
+    winEl.style.display = 'none';
+    winEl.textContent = '';
+    updateStats();
+    renderBoard();
   }
 
-  restartBtn.addEventListener('click', function(){ resetGame(); });
-
-  container.setAttribute('tabindex', '0');
-  container.addEventListener('keydown', function(e){
-    if(e.key === 'r' || e.key === 'R'){ resetGame(); }
-  });
+  restartBtn.addEventListener('click', resetGame);
 
   resetGame();
+})();
 }
 // === g185dd181 ===
 function init_g185dd181(container) {

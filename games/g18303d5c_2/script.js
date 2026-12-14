@@ -1,5 +1,8 @@
 function init_g18303d5c_2(container) {
-var COLS = 4;
+(function(){
+  var container = document.getElementById('mf-game');
+  if(!container) return;
+  var COLS = 4;
   var ROWS = 4;
   var ICONS = ['A','B','C','D','E','F','G','H'];
   var COLORS = ['#7c3aed','#06b6d4','#10b981','#f59e0b','#ef4444','#3b82f6','#ec4899','#8b5cf6'];
@@ -14,13 +17,15 @@ var COLS = 4;
       '</div>' +
       '<button class="mf-btn" id="mf-restart" type="button">\u21bb 重新开始</button>' +
     '</div>' +
-    '<div class="mf-board" id="mf-board"></div>';
+    '<div class="mf-board" id="mf-board"></div>' +
+    '<div class="mf-win" id="mf-win" style="display:none;"></div>';
 
   var boardEl = container.querySelector('#mf-board');
   var movesEl = container.querySelector('#mf-moves');
   var pairsEl = container.querySelector('#mf-pairs');
   var timeEl = container.querySelector('#mf-time');
   var restartBtn = container.querySelector('#mf-restart');
+  var winEl = container.querySelector('#mf-win');
 
   function shuffle(arr){
     var a = arr.slice(), i, j, t;
@@ -60,7 +65,7 @@ var COLS = 4;
     if(state.lock || state.won) return;
     if(cardEl.classList.contains('mf-flipped') || cardEl.classList.contains('mf-matched')) return;
     var idx = parseInt(cardEl.getAttribute('data-index'), 10);
-    if(isNaN(idx)) return;
+    if(isNaN(idx) || idx < 0 || idx >= state.cards.length) return;
     if(!state.timer && state.moves === 0 && state.matched === 0) startTimer();
 
     cardEl.classList.add('mf-flipped');
@@ -83,61 +88,57 @@ var COLS = 4;
         if(secondEl) secondEl.classList.add('mf-matched');
         state.matched++;
         updateStats();
-        state.first = null; state.second = null; state.lock = false;
-        if(state.matched === ICONS.length) winGame();
-      }, 300);
+        state.first = null;
+        state.second = null;
+        state.lock = false;
+        if(state.matched === ICONS.length){
+          state.won = true;
+          stopTimer();
+          winEl.style.display = 'block';
+          winEl.textContent = '\uD83C\uDF89 恭喜通关！用时 ' + state.elapsed + ' 秒，共 ' + state.moves + ' 步';
+        }
+      }, 350);
     } else {
       state.lock = true;
-      setTimeout(function(){
-        if(firstEl) firstEl.classList.add('mf-wrong');
-        if(secondEl) secondEl.classList.add('mf-wrong');
-      }, 250);
+      if(firstEl) firstEl.classList.add('mf-wrong');
+      if(secondEl) secondEl.classList.add('mf-wrong');
       setTimeout(function(){
         if(firstEl){ firstEl.classList.remove('mf-flipped','mf-wrong'); }
         if(secondEl){ secondEl.classList.remove('mf-flipped','mf-wrong'); }
-        state.first = null; state.second = null; state.lock = false;
-      }, 900);
+        state.first = null;
+        state.second = null;
+        state.lock = false;
+      }, 700);
     }
   }
 
-  function winGame(){
-    state.won = true;
-    stopTimer();
-    var bonus = Math.max(0, 200 - state.moves * 5 - state.elapsed * 2);
-    var overlay = document.createElement('div');
-    overlay.className = 'mf-overlay';
-    overlay.innerHTML =
-      '<h3>\u2713 全部配对成功</h3>' +
-      '<div class="mf-score">' + bonus + ' 分</div>' +
-      '<p>步数 ' + state.moves + ' \u00b7 用时 ' + state.elapsed + 's</p>' +
-      '<button class="mf-btn mf-alt" type="button">再来一局</button>';
-    var again = overlay.querySelector('button');
-    again.addEventListener('click', function(){ resetGame(); });
-    container.appendChild(overlay);
-  }
-
-  function render(){
-    boardEl.style.gridTemplateColumns = 'repeat(' + COLS + ', minmax(0, 1fr))';
+  function renderBoard(){
     boardEl.innerHTML = '';
+    boardEl.style.gridTemplateColumns = 'repeat(' + COLS + ', minmax(0, 1fr))';
     var i, card, el;
     for(i = 0; i < state.cards.length; i++){
       card = state.cards[i];
       el = document.createElement('div');
       el.className = 'mf-card';
       el.setAttribute('data-index', String(i));
+      el.setAttribute('role', 'button');
+      el.setAttribute('tabindex', '0');
+      el.setAttribute('aria-label', '卡片 ' + (i + 1));
       el.innerHTML =
         '<div class="mf-face mf-back"></div>' +
         '<div class="mf-face mf-front" style="color:' + card.color + '">' + card.icon + '</div>';
-      el.addEventListener('click', (function(node){
-        return function(){ onCardClick(node); };
-      })(el));
+      el.addEventListener('click', function(ev){ onCardClick(ev.currentTarget); });
+      el.addEventListener('keydown', function(ev){
+        if(ev.key === 'Enter' || ev.key === ' ' || ev.key === 'Spacebar'){
+          ev.preventDefault();
+          onCardClick(ev.currentTarget);
+        }
+      });
       boardEl.appendChild(el);
     }
   }
 
   function resetGame(){
-    var old = container.querySelector('.mf-overlay');
-    if(old && old.parentNode) old.parentNode.removeChild(old);
     stopTimer();
     state.cards = buildDeck();
     state.first = null;
@@ -145,20 +146,18 @@ var COLS = 4;
     state.lock = false;
     state.moves = 0;
     state.matched = 0;
+    state.startTime = 0;
     state.elapsed = 0;
     state.won = false;
-    movesEl.textContent = '0';
-    pairsEl.textContent = '0/' + ICONS.length;
     timeEl.textContent = '0s';
-    render();
+    winEl.style.display = 'none';
+    winEl.textContent = '';
+    updateStats();
+    renderBoard();
   }
 
-  restartBtn.addEventListener('click', function(){ resetGame(); });
-
-  container.setAttribute('tabindex', '0');
-  container.addEventListener('keydown', function(e){
-    if(e.key === 'r' || e.key === 'R'){ resetGame(); }
-  });
+  restartBtn.addEventListener('click', resetGame);
 
   resetGame();
+})();
 }
