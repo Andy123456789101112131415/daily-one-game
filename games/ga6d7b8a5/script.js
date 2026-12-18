@@ -20,7 +20,7 @@ container.innerHTML='<div class="cm-wrap">'
 + '</div>'
 + '<div class="cm-over" style="display:none"></div>'
 + '</div>'
-+ '<div class="cm-foot"><span class="cm-hint" style="margin:0">键盘 1-4 作答</span><span class="cm-hint" style="margin:0">限时 30 秒 · 答对 +10 分，连击额外加分</span></div>'
++ '<div class="cm-foot"><span class="cm-hint">键盘 1-4 作答</span><span class="cm-hint">限时 30 秒 · 答对 +10 分，连击额外加分</span></div>'
 + '</div>';
 
 const wrap=container.querySelector('.cm-wrap');
@@ -40,8 +40,12 @@ function updateHud(){
   elScore.textContent=state.score;
   elBest.textContent=state.best;
   elCombo.textContent=state.round;
-  elBar.style.width=Math.max(0,state.timeLeft)+'%';
+  elBar.style.width=Math.max(0,Math.min(100,state.timeLeft))+'%';
   elBar.classList.toggle('cm-low',state.timeLeft<30);
+}
+
+function clearTimer(){
+  if(state.timerId!==null){clearInterval(state.timerId);state.timerId=null;}
 }
 
 function nextRound(){
@@ -69,81 +73,43 @@ function nextRound(){
   });
 }
 
-function spawnFloat(text,positive){
-  const f=document.createElement('div');
-  f.className='cm-float '+(positive?'cm-plus':'cm-minus');
-  f.textContent=text;
-  f.style.left='50%';f.style.top='42%';f.style.transform='translateX(-50%)';
-  elBoard.appendChild(f);
-  setTimeout(()=>{if(f.parentNode)f.parentNode.removeChild(f);},720);
-}
-
 function answer(name,btn){
   if(!state.running||state.locked)return;
   state.locked=true;
-  const correct=state.wordColor.name;
-  const ok=name===correct;
-  const allBtns=elOpts.querySelectorAll('.cm-opt');
-  allBtns.forEach(b=>{
-    if(b.dataset.name===correct)b.classList.add('cm-right');
-    else if(b===btn)b.classList.add('cm-wrong');
-  });
-  if(ok){
-    state.round++;
-    const gain=10+Math.min(30,(state.round-1)*2);
-    state.score+=gain;
-    spawnFloat('+'+gain,true);
-    if(state.round>state.best)state.best=state.round;
-    if(state.round>1&&state.round%5===0){elWord.classList.remove('cm-pop');void elWord.offsetWidth;elWord.classList.add('cm-pop');}
+  const correct=state.wordColor&&name===state.wordColor.name;
+  const buttons=Array.from(elOpts.querySelectorAll('.cm-opt'));
+  buttons.forEach(b=>{b.disabled=true;});
+  if(correct){
+    state.round+=1;
+    state.score+=10+Math.max(0,state.round-1)*2;
+    if(state.score>state.best)state.best=state.score;
+    if(btn)btn.classList.add('cm-right');
     updateHud();
-    setTimeout(()=>{if(state.running){nextRound();}},180);
+    setTimeout(()=>{if(state.running)nextRound();},220);
   }else{
     state.round=0;
-    state.score=Math.max(0,state.score-5);
-    state.timeLeft=Math.max(0,state.timeLeft-4);
-    spawnFloat('-5',false);
+    if(btn)btn.classList.add('cm-wrong');
+    buttons.forEach(b=>{if(b.dataset.name===state.wordColor.name)b.classList.add('cm-right');});
     updateHud();
-    if(state.timeLeft<=0){endGame();return;}
-    setTimeout(()=>{if(state.running){nextRound();}},420);
+    setTimeout(()=>{if(state.running)nextRound();},420);
   }
-}
-
-function celebrate(){
-  const c=document.createElement('div');
-  c.className='cm-celebrate';
-  const cols=['#7c3aed','#06b6d4','#10b981','#f59e0b','#ef4444'];
-  for(let i=0;i<36;i++){
-    const p=document.createElement('div');
-    p.className='cm-confetti';
-    p.style.left=(Math.random()*100)+'%';
-    p.style.top=(-Math.random()*40)+'px';
-    p.style.background=cols[Math.floor(Math.random()*cols.length)];
-    p.style.animationDuration=(0.9+Math.random()*0.9)+'s';
-    p.style.animationDelay=(Math.random()*0.4)+'s';
-    c.appendChild(p);
-  }
-  elBoard.appendChild(c);
-  setTimeout(()=>{if(c.parentNode)c.parentNode.removeChild(c);},2200);
 }
 
 function endGame(){
   state.running=false;
-  if(state.timerId){clearInterval(state.timerId);state.timerId=null;}
-  const isWin=state.score>=100;
+  state.locked=true;
+  clearTimer();
   elOver.style.display='flex';
-  elOver.innerHTML='<h3>'+(isWin?'挑战成功！':'时间到')+'</h3>'
-    +'<div class="cm-big">'+state.score+'</div>'
-    +'<p>最高连击 '+state.best+' 次</p>'
-    +'<button class="cm-btn cm-primary cm-again" type="button">再来一局</button>';
+  elOver.innerHTML='<h3>时间到</h3><p>本局得分 '+state.score+' · 最高 '+state.best+'</p><button class="cm-btn cm-again" type="button">再来一局</button>';
   const again=elOver.querySelector('.cm-again');
-  again.addEventListener('click',startGame);
-  if(isWin)celebrate();
+  if(again)again.addEventListener('click',startGame);
 }
 
 function startGame(){
-  if(state.timerId){clearInterval(state.timerId);state.timerId=null;}
-  state.score=0;state.best=0;state.round=0;state.timeLeft=100;state.running=true;state.locked=false;
-  elOver.style.display='none';elOver.innerHTML='';
+  clearTimer();
+  state.score=0;state.round=0;state.timeLeft=100;state.running=true;state.locked=false;
+  elOver.style.display='none';
+  elOver.innerHTML='';
   updateHud();
   nextRound();
   state.timerId=setInterval(()=>{
@@ -154,20 +120,16 @@ function startGame(){
   },300);
 }
 
+btnRestart.addEventListener('click',startGame);
+
 function onKey(e){
-  if(!state.running)return;
-  const k=e.key;
-  if(k>='1'&&k<='4'){
-    const idx=parseInt(k,10)-1;
-    const btns=elOpts.querySelectorAll('.cm-opt');
-    if(btns[idx]){e.preventDefault();btns[idx].click();}
+  if(e.key>='1'&&e.key<='4'){
+    const idx=Number(e.key)-1;
+    const b=elOpts.querySelectorAll('.cm-opt')[idx];
+    if(b&&!b.disabled){e.preventDefault();b.click();}
   }
 }
-
-btnRestart.addEventListener('click',startGame);
-container.addEventListener('keydown',onKey);
-wrap.tabIndex=0;
-wrap.addEventListener('click',()=>{wrap.focus();});
+document.addEventListener('keydown',onKey);
 
 startGame();
 }
