@@ -1178,6 +1178,8 @@ body{margin:0;padding:0;background:#f8f9fc;font-family:'Segoe UI',system-ui,-app
 .cm-container{--cm-purple:#7c3aed;--cm-cyan:#06b6d4;--cm-green:#10b981;--cm-gold:#f59e0b;--cm-red:#ef4444;--cm-dark:#1e293b;--cm-light:#64748b;--cm-border:#e2e8f0;--cm-bg:#f8f9fc;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--cm-bg);color:var(--cm-dark);padding:20px;border-radius:12px;max-width:680px;margin:0 auto;box-sizing:border-box;user-select:none;}.cm-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;}.cm-title{font-size:20px;font-weight:600;margin:0;}.cm-score{font-size:16px;font-weight:500;color:var(--cm-light);}.cm-board{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px;}.cm-card{aspect-ratio:1;background:var(--cm-dark);border:2px solid var(--cm-border);border-radius:8px;cursor:pointer;transition:transform 0.1s,background 0.2s;display:flex;align-items:center;justify-content:center;color:transparent;font-size:24px;font-weight:700;}.cm-card.flipped{background:var(--cm-card-color);color:var(--cm-dark);}.cm-card.matched{background:var(--cm-card-color);border-color:var(--cm-gold);color:var(--cm-dark);cursor:default;box-shadow:0 0 0 2px var(--cm-gold);}.cm-card.victory{animation:cmPop 0.5s ease;}.cm-card.wrong{animation:cmShake 0.3s;}.cm-btn{background:var(--cm-purple);color:white;border:none;border-radius:8px;padding:10px 20px;font-size:14px;font-weight:600;cursor:pointer;transition:background 0.2s,transform 0.1s;}.cm-btn:hover{background:#6d28d9;}.cm-btn:active{transform:scale(0.95);}.cm-message{text-align:center;font-size:18px;font-weight:600;margin-top:12px;min-height:28px;}.cm-message.win{color:var(--cm-green);}.cm-message.lose{color:var(--cm-red);}@keyframes cmPop{0%{transform:scale(1);}50%{transform:scale(1.15);}100%{transform:scale(1);}}@keyframes cmShake{0%,100%{transform:translateX(0);}25%{transform:translateX(-4px);}75%{transform:translateX(4px);}}@media(max-width:480px){.cm-container{padding:12px;}.cm-title{font-size:18px;}.cm-score{font-size:14px;}.cm-board{gap:6px;}.cm-card{font-size:18px;}}
 /* === gf2c90829 === */
 .ccg-container{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:#f8f9fc;color:#1e293b;padding:20px;border-radius:12px;max-width:680px;margin:0 auto;box-sizing:border-box}.ccg-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}.ccg-title{font-size:1.5em;font-weight:600}.ccg-score{font-size:1.2em;color:#64748b}.ccg-rgb-display{background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:20px;text-align:center;margin-bottom:20px;box-shadow:0 1px 3px rgba(0,0,0,0.04)}.ccg-rgb-value{font-size:2em;font-weight:700;letter-spacing:2px;font-family:monospace}.ccg-options{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}.ccg-option{aspect-ratio:1;border-radius:8px;border:2px solid #e2e8f0;cursor:pointer;transition:transform 0.1s, box-shadow 0.1s;background:#ffffff}.ccg-option:hover{transform:scale(1.02);box-shadow:0 2px 6px rgba(0,0,0,0.1)}.ccg-option:active{transform:scale(0.98)}.ccg-option.correct{animation:ccg-pulse 0.5s ease;border-color:#10b981;box-shadow:0 0 0 3px rgba(16,185,129,0.2)}.ccg-option.wrong{animation:ccg-shake 0.5s ease;border-color:#ef4444}.ccg-feedback{min-height:30px;text-align:center;font-size:1.1em;color:#64748b;margin-bottom:10px}.ccg-btn{background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 20px;font-size:1em;cursor:pointer;color:#1e293b;transition:background 0.2s;display:block;margin:0 auto}.ccg-btn:hover{background:#f1f5f9}.ccg-btn:disabled{opacity:0.6;cursor:not-allowed}@keyframes ccg-pulse{0%{transform:scale(1)}50%{transform:scale(1.05)}100%{transform:scale(1)}}@keyframes ccg-shake{0%{transform:translateX(0)}25%{transform:translateX(-5px)}50%{transform:translateX(5px)}75%{transform:translateX(-5px)}100%{transform:translateX(0)}}@media(max-width:480px){.ccg-container{padding:10px}.ccg-rgb-value{font-size:1.5em}.ccg-options{grid-template-columns:repeat(3,1fr);gap:8px}}
+/* === gf47aeca1 === */
+.st-root{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:#f8f9fc;color:#1e293b;padding:16px;border-radius:16px;max-width:680px;margin:0 auto;box-sizing:border-box;user-select:none}.st-card{background:#ffffff;border:1px solid #e2e8f0;border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,0.04);padding:14px;margin-bottom:12px}.st-head{display:flex;align-items:center;gap:12px}.st-thumb{width:56px;height:56px;border-radius:10px;overflow:hidden;flex:0 0 56px;border:1px solid #e2e8f0;background:#f8f9fc}.st-title{font-size:17px;font-weight:700;line-height:1.2}.st-tag{font-size:12px;color:#64748b;margin-top:2px}.st-stats{display:flex;gap:10px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}.st-stat{background:#f8f9fc;border:1px solid #e2e8f0;border-radius:10px;padding:6px 10px;min-width:64px;text-align:center}.st-stat b{display:block;font-size:16px;line-height:1.2;color:#7c3aed}.st-stat span{font-size:11px;color:#64748b}.st-moves b{color:#06b6d4}.st-time b{color:#f59e0b}.st-board-wrap{display:flex;justify-content:center}.st-board{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:min(100%,360px);aspect-ratio:1/1;background:#f1f5f9;padding:8px;border-radius:14px;border:1px solid #e2e8f0;box-sizing:border-box}.st-tile{display:flex;align-items:center;justify-content:center;border-radius:10px;font-size:clamp(20px,7vw,34px);font-weight:700;color:#fff;cursor:pointer;transition:transform .12s ease,box-shadow .12s ease,background .12s ease;box-shadow:0 2px 0 rgba(0,0,0,0.08);border:none;padding:0;font-family:inherit;outline:none;position:relative}.st-tile:active{transform:scale(.96)}.st-tile.st-empty{background:#ffffff;border:1px dashed #cbd5e1;box-shadow:none;cursor:default}.st-tile.st-hint{box-shadow:0 0 0 3px #f59e0b inset}.st-tile:focus-visible{box-shadow:0 0 0 3px #7c3aed inset}.st-actions{display:flex;gap:10px;justify-content:center;margin-top:12px;flex-wrap:wrap}.st-btn{font-family:inherit;font-size:14px;font-weight:600;padding:10px 18px;border-radius:10px;border:1px solid #e2e8f0;background:#ffffff;color:#1e293b;cursor:pointer;transition:background .15s ease,transform .1s ease}.st-btn:hover{background:#f8f9fc}.st-btn:active{transform:scale(.97)}.st-btn-primary{background:#7c3aed;border-color:#7c3aed;color:#fff}.st-btn-primary:hover{background:#6d28d9}.st-msg{text-align:center;font-size:13px;color:#64748b;margin-top:8px;min-height:18px}.st-win{animation:st-pop .5s ease}.st-win .st-tile{animation:st-glow .6s ease}.st-win .st-tile:nth-child(odd){animation-delay:.05s}.st-win .st-tile:nth-child(even){animation-delay:.1s}@keyframes st-pop{0%{transform:scale(1)}50%{transform:scale(1.03)}100%{transform:scale(1)}}@keyframes st-glow{0%{filter:brightness(1)}50%{filter:brightness(1.25)}100%{filter:brightness(1)}}.st-shake{animation:st-shake .3s ease}@keyframes st-shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}@media (max-width:420px){.st-head{flex-wrap:wrap}.st-stats{margin-left:0;width:100%;justify-content:flex-start}.st-stat{flex:1}.st-tile{font-size:24px}}
 /* === gfad032ce === */
 .sp-game{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:#f8f9fc;color:#1e293b;max-width:400px;margin:0 auto;padding:20px;box-sizing:border-box;}.sp-board{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;background:#fff;padding:8px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,0.06);border:1px solid #e2e8f0;}.sp-tile{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:600;border-radius:8px;cursor:pointer;user-select:none;transition:transform 0.1s, background 0.1s;color:#fff;}.sp-tile:active{transform:scale(0.95);}.sp-tile-empty{background:#f1f5f9;color:transparent;cursor:default;}.sp-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;}.sp-moves{font-size:16px;font-weight:600;color:#1e293b;}.sp-restart{background:#7c3aed;color:#fff;border:none;padding:8px 16px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;transition:background 0.2s;}.sp-restart:hover{background:#6d28d9;}.sp-win{animation:sp-pop 0.5s ease;}.sp-tile-win{background:#10b981 !important;transform:scale(1.05);}@keyframes sp-pop{0%{transform:scale(1);}50%{transform:scale(1.02);}100%{transform:scale(1);}}@media(max-width:480px){.sp-game{padding:16px;}.sp-tile{font-size:20px;}}
 /* === gfc46777b === */
@@ -2183,6 +2185,13 @@ body{margin:0;padding:0;background:#f8f9fc;font-family:'Segoe UI',system-ui,-app
       <div class="tags">颜色猜谜</div>
     </div>
   </div>
+<div class="game-card" onclick="openGame('gf47aeca1')">
+    <div class="thumb"><svg viewBox='0 0 56 56' xmlns='http://www.w3.org/2000/svg'><rect x='2' y='2' width='52' height='52' rx='10' fill='#f8f9fc' stroke='#e2e8f0'/><rect x='8' y='8' width='14' height='14' rx='3' fill='#7c3aed'/><text x='15' y='18' font-size='8' text-anchor='middle' fill='#fff' font-family='system-ui'>1</text><rect x='24' y='8' width='14' height='14' rx='3' fill='#06b6d4'/><text x='31' y='18' font-size='8' text-anchor='middle' fill='#fff' font-family='system-ui'>2</text><rect x='40' y='8' width='14' height='14' rx='3' fill='#10b981'/><text x='47' y='18' font-size='8' text-anchor='middle' fill='#fff' font-family='system-ui'>3</text><rect x='8' y='24' width='14' height='14' rx='3' fill='#f59e0b'/><text x='15' y='34' font-size='8' text-anchor='middle' fill='#fff' font-family='system-ui'>4</text><rect x='24' y='24' width='14' height='14' rx='3' fill='#ef4444'/><text x='31' y='34' font-size='8' text-anchor='middle' fill='#fff' font-family='system-ui'>5</text><rect x='40' y='24' width='14' height='14' rx='3' fill='#e2e8f0'/><rect x='8' y='40' width='14' height='14' rx='3' fill='#7c3aed'/><text x='15' y='50' font-size='8' text-anchor='middle' fill='#fff' font-family='system-ui'>6</text><rect x='24' y='40' width='14' height='14' rx='3' fill='#10b981'/><text x='31' y='50' font-size='8' text-anchor='middle' fill='#fff' font-family='system-ui'>7</text><rect x='40' y='40' width='14' height='14' rx='3' fill='#f59e0b'/><text x='47' y='50' font-size='8' text-anchor='middle' fill='#fff' font-family='system-ui'>8</text></svg></div>
+    <div class="info">
+      <div class="name">数字华容道 Sliding Tiles</div>
+      <div class="tags">3x3数字滑块拼图</div>
+    </div>
+  </div>
 <div class="game-card" onclick="openGame('gfad032ce')">
     <div class="thumb"><svg viewBox='0 0 56 56' xmlns='http://www.w3.org/2000/svg'><rect width='56' height='56' fill='#f8f9fc'/><g transform='translate(4,4)'><rect width='48' height='48' rx='6' fill='#fff' stroke='#e2e8f0'/><g font-family='Arial' font-size='10' text-anchor='middle' dominant-baseline='central' fill='#fff'><rect x='0' y='0' width='12' height='12' rx='2' fill='#7c3aed'/><text x='6' y='6'>1</text><rect x='12' y='0' width='12' height='12' rx='2' fill='#06b6d4'/><text x='18' y='6'>2</text><rect x='0' y='12' width='12' height='12' rx='2' fill='#10b981'/><text x='6' y='18'>3</text><rect x='12' y='12' width='12' height='12' rx='2' fill='#f59e0b'/><text x='18' y='18'>4</text><rect x='24' y='0' width='12' height='12' rx='2' fill='#ef4444'/><text x='30' y='6'>5</text><rect x='24' y='12' width='12' height='12' rx='2' fill='#64748b'/><text x='30' y='18'>6</text></g></g></svg></div>
     <div class="info">
@@ -2380,6 +2389,7 @@ function openGame(type) {
     ge6ac44a1: '数字合成 2048 | 2048 Merge',
     gf2be41e2: 'Color Memory',
     gf2c90829: 'RGB Color Guess',
+    gf47aeca1: '数字华容道 Sliding Tiles',
     gfad032ce: '数字华容道 Sliding Puzzle',
     gfc46777b: 'Color Match Blitz',
     maze: 'Maze 迷宫',
@@ -2513,6 +2523,7 @@ function openGame(type) {
   else if (type === 'ge6ac44a1') init_ge6ac44a1(content);
   else if (type === 'gf2be41e2') init_gf2be41e2(content);
   else if (type === 'gf2c90829') init_gf2c90829(content);
+  else if (type === 'gf47aeca1') init_gf47aeca1(content);
   else if (type === 'gfad032ce') init_gfad032ce(content);
   else if (type === 'gfc46777b') init_gfc46777b(content);
   else if (type === 'maze') initMaze(content);
@@ -12920,6 +12931,205 @@ var colors=['#7c3aed','#06b6d4','#10b981','#f59e0b','#ef4444','#7c3aed','#06b6d4
 // === gf2c90829 ===
 function init_gf2c90829(container) {
 var score=0,round=0,currentAnswer=null,options=[],locked=false;var scoreEl=document.createElement('div');scoreEl.className='ccg-score';scoreEl.textContent='得分: 0';var header=document.createElement('div');header.className='ccg-header';header.innerHTML='<div class="ccg-title">颜色猜谜</div>';header.appendChild(scoreEl);var rgbDisplay=document.createElement('div');rgbDisplay.className='ccg-rgb-display';var rgbValue=document.createElement('div');rgbValue.className='ccg-rgb-value';rgbDisplay.appendChild(rgbValue);var optionsContainer=document.createElement('div');optionsContainer.className='ccg-options';var feedback=document.createElement('div');feedback.className='ccg-feedback';var restartBtn=document.createElement('button');restartBtn.className='ccg-btn';restartBtn.textContent='重新开始';restartBtn.addEventListener('click',function(){newRound();});container.appendChild(header);container.appendChild(rgbDisplay);container.appendChild(optionsContainer);container.appendChild(feedback);container.appendChild(restartBtn);function randomColor(){return 'rgb('+Math.floor(Math.random()*256)+','+Math.floor(Math.random()*256)+','+Math.floor(Math.random()*256)+')';}function rgbToText(rgb){var match=rgb.match(/\d+/g);return 'rgb('+match[0]+', '+match[1]+', '+match[2]+')';}function newRound(){locked=false;feedback.textContent='';optionsContainer.innerHTML='';round++;var correctColor=randomColor();currentAnswer=correctColor;rgbValue.textContent=correctColor;var colors=[correctColor];while(colors.length<6){var candidate=randomColor();if(!colors.includes(candidate)){colors.push(candidate);}}for(var i=colors.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var temp=colors[i];colors[i]=colors[j];colors[j]=temp;}options=[];for(var k=0;k<6;k++){var div=document.createElement('div');div.className='ccg-option';div.style.backgroundColor=colors[k];div.dataset.color=colors[k];div.addEventListener('click',function(e){if(locked)return;var selected=this.dataset.color;checkAnswer(selected,this);});optionsContainer.appendChild(div);options.push(div);}updateScore();}function checkAnswer(selected,el){locked=true;if(selected===currentAnswer){score++;feedback.textContent='正确！';el.classList.add('correct');setTimeout(newRound,800);}else{feedback.textContent='错误，正确答案是 '+rgbToText(currentAnswer);el.classList.add('wrong');options.forEach(function(opt){if(opt.dataset.color===currentAnswer){opt.classList.add('correct');}});setTimeout(newRound,1200);}updateScore();}function updateScore(){scoreEl.textContent='得分: '+score+' / 回合: '+round;}newRound();
+}
+// === gf47aeca1 ===
+function init_gf47aeca1(container) {
+const root = container;
+root.innerHTML = '';
+const wrap = document.createElement('div');
+wrap.className = 'st-root';
+wrap.innerHTML = `
+  <div class="st-card st-head">
+    <div class="st-thumb">${THUMB_SVG}</div>
+    <div>
+      <div class="st-title">数字华容道</div>
+      <div class="st-tag">3x3 滑块拼图</div>
+    </div>
+    <div class="st-stats">
+      <div class="st-stat st-moves"><b id="st-moves">0</b><span>步数</span></div>
+      <div class="st-stat st-time"><b id="st-time">0:00</b><span>用时</span></div>
+    </div>
+  </div>
+  <div class="st-card">
+    <div class="st-board-wrap">
+      <div class="st-board" id="st-board"></div>
+    </div>
+    <div class="st-actions">
+      <button class="st-btn st-btn-primary" id="st-restart">重新开始</button>
+      <button class="st-btn" id="st-hint">提示</button>
+    </div>
+    <div class="st-msg" id="st-msg">点击与空格相邻的数字，或用方向键移动</div>
+  </div>
+`;
+wrap.querySelector('.st-thumb').innerHTML = THUMB_SVG;
+root.appendChild(wrap);
+const boardEl = wrap.querySelector('#st-board');
+const movesEl = wrap.querySelector('#st-moves');
+const timeEl = wrap.querySelector('#st-time');
+const msgEl = wrap.querySelector('#st-msg');
+const restartBtn = wrap.querySelector('#st-restart');
+const hintBtn = wrap.querySelector('#st-hint');
+const COLORS = ['#7c3aed','#06b6d4','#10b981','#f59e0b','#ef4444','#7c3aed','#06b6d4','#10b981'];
+const N = 3;
+const TOTAL = N * N;
+let tiles = [];
+let blankIdx = TOTAL - 1;
+let moves = 0;
+let startTime = 0;
+let timerId = null;
+let solved = false;
+let hintTimer = null;
+function shuffle() {
+  const arr = [];
+  for (let i = 0; i < TOTAL; i++) arr.push(i);
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+  }
+  return arr;
+}
+function isSolvable(arr) {
+  let inv = 0;
+  for (let i = 0; i < arr.length; i++) {
+    if (arr[i] === TOTAL - 1) continue;
+    for (let j = i + 1; j < arr.length; j++) {
+      if (arr[j] === TOTAL - 1) continue;
+      if (arr[i] > arr[j]) inv++;
+    }
+  }
+  const blankRow = Math.floor(arr.indexOf(TOTAL - 1) / N);
+  const fromBottom = N - blankRow;
+  if (N % 2 === 1) return inv % 2 === 0;
+  return (inv + fromBottom) % 2 === 0;
+}
+function newGame() {
+  if (timerId) { clearInterval(timerId); timerId = null; }
+  if (hintTimer) { clearTimeout(hintTimer); hintTimer = null; }
+  solved = false;
+  moves = 0;
+  movesEl.textContent = '0';
+  timeEl.textContent = '0:00';
+  startTime = Date.now();
+  do {
+    tiles = shuffle();
+  } while (!isSolvable(tiles) || isSolved());
+  blankIdx = tiles.indexOf(TOTAL - 1);
+  boardEl.classList.remove('st-win');
+  render();
+  msgEl.textContent = '点击与空格相邻的数字，或用方向键移动';
+  timerId = setInterval(updateTimer, 500);
+}
+function updateTimer() {
+  if (solved) return;
+  const sec = Math.floor((Date.now() - startTime) / 1000);
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  timeEl.textContent = m + ':' + (s < 10 ? '0' : '') + s;
+}
+function isSolved() {
+  for (let i = 0; i < TOTAL - 1; i++) {
+    if (tiles[i] !== i) return false;
+  }
+  return tiles[TOTAL - 1] === TOTAL - 1;
+}
+function render() {
+  boardEl.innerHTML = '';
+  for (let i = 0; i < TOTAL; i++) {
+    const val = tiles[i];
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'st-tile';
+    btn.dataset.index = String(i);
+    if (val === TOTAL - 1) {
+      btn.classList.add('st-empty');
+      btn.setAttribute('aria-label', '空格');
+      btn.tabIndex = -1;
+    } else {
+      btn.textContent = String(val + 1);
+      btn.style.background = COLORS[val % COLORS.length];
+      btn.setAttribute('aria-label', '数字 ' + (val + 1));
+    }
+    boardEl.appendChild(btn);
+  }
+}
+function canMove(idx) {
+  if (solved) return false;
+  const br = Math.floor(blankIdx / N), bc = blankIdx % N;
+  const r = Math.floor(idx / N), c = idx % N;
+  return Math.abs(br - r) + Math.abs(bc - c) === 1;
+}
+function moveTile(idx) {
+  if (!canMove(idx)) {
+    boardEl.classList.add('st-shake');
+    setTimeout(() => boardEl.classList.remove('st-shake'), 300);
+    return;
+  }
+  const tmp = tiles[blankIdx];
+  tiles[blankIdx] = tiles[idx];
+  tiles[idx] = tmp;
+  blankIdx = idx;
+  moves++;
+  movesEl.textContent = String(moves);
+  render();
+  if (isSolved()) win();
+}
+function win() {
+  solved = true;
+  if (timerId) { clearInterval(timerId); timerId = null; }
+  updateTimer();
+  boardEl.classList.add('st-win');
+  msgEl.textContent = '恭喜完成！用时 ' + timeEl.textContent + '，共 ' + moves + ' 步';
+}
+function moveByDirection(dir) {
+  const br = Math.floor(blankIdx / N), bc = blankIdx % N;
+  let r = br, c = bc;
+  if (dir === 'ArrowUp') r = br + 1;
+  else if (dir === 'ArrowDown') r = br - 1;
+  else if (dir === 'ArrowLeft') c = bc + 1;
+  else if (dir === 'ArrowRight') c = bc - 1;
+  if (r < 0 || r >= N || c < 0 || c >= N) return;
+  moveTile(r * N + c);
+}
+function showHint() {
+  if (solved) return;
+  const br = Math.floor(blankIdx / N), bc = blankIdx % N;
+  const dirs = [[1,0],[-1,0],[0,1],[0,-1]];
+  const candidates = [];
+  for (const d of dirs) {
+    const r = br + d[0], c = bc + d[1];
+    if (r >= 0 && r < N && c >= 0 && c < N) {
+      const idx = r * N + c;
+      if (tiles[idx] !== TOTAL - 1) candidates.push(idx);
+    }
+  }
+  if (!candidates.length) return;
+  const pick = candidates[Math.floor(Math.random() * candidates.length)];
+  const el = boardEl.querySelector('[data-index="' + pick + '"]');
+  if (el) {
+    el.classList.add('st-hint');
+    if (hintTimer) clearTimeout(hintTimer);
+    hintTimer = setTimeout(() => el.classList.remove('st-hint'), 900);
+  }
+}
+boardEl.addEventListener('click', (e) => {
+  const target = e.target.closest('.st-tile');
+  if (!target) return;
+  const idx = parseInt(target.dataset.index, 10);
+  if (!isNaN(idx)) moveTile(idx);
+});
+function onKey(e) {
+  if (['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key)) {
+    e.preventDefault();
+    moveByDirection(e.key);
+  }
+}
+wrap.addEventListener('keydown', onKey);
+wrap.tabIndex = 0;
+wrap.addEventListener('click', () => wrap.focus());
+restartBtn.addEventListener('click', newGame);
+hintBtn.addEventListener('click', showHint);
+newGame();
+wrap.focus();
 }
 // === gfad032ce ===
 function init_gfad032ce(container) {
