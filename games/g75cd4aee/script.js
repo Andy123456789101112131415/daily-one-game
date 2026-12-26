@@ -1,8 +1,21 @@
 function init_g75cd4aee(container) {
-const size = 4; const total = size * size; let grid = []; let selected = null; let moves = 0; let gameOver = false; let startTime = 0; let timerInterval = null;
+const size = 4;
+const total = size * size;
+let grid = [];
+let selected = null;
+let moves = 0;
+let gameOver = false;
+let startTime = 0;
+let timerInterval = null;
+let container = null;
+
+function getContainer() {
+  if (!container) container = document.querySelector('.ns-game');
+  return container;
+}
 
 function shuffle() {
-  grid = Array.from({length: total}, (_, i) => i);
+  grid = Array.from({ length: total }, (_, i) => i);
   for (let i = total - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [grid[i], grid[j]] = [grid[j], grid[i]];
@@ -23,8 +36,9 @@ function getColor(num) {
 }
 
 function render() {
-  if (!container) return;
-  const gridEl = container.querySelector('.ns-grid');
+  const root = getContainer();
+  if (!root) return;
+  const gridEl = root.querySelector('.ns-grid');
   if (!gridEl) return;
   gridEl.innerHTML = '';
   for (let i = 0; i < total; i++) {
@@ -44,17 +58,18 @@ function render() {
     cell.addEventListener('click', () => handleClick(i));
     gridEl.appendChild(cell);
   }
-  const movesEl = container.querySelector('.ns-moves');
+  const movesEl = root.querySelector('.ns-moves');
   if (movesEl) movesEl.textContent = moves;
-  const timeEl = container.querySelector('.ns-time');
+  const timeEl = root.querySelector('.ns-time');
   if (timeEl) {
-    const elapsed = Math.floor((Date.now() - startTime) / 1000);
+    const elapsed = startTime ? Math.floor((Date.now() - startTime) / 1000) : 0;
     timeEl.textContent = elapsed + 's';
   }
 }
 
 function handleClick(idx) {
   if (gameOver) return;
+  if (idx < 0 || idx >= total) return;
   const val = grid[idx];
   if (val === total - 1) return;
   if (selected === null) {
@@ -79,60 +94,71 @@ function handleClick(idx) {
   render();
   if (isSolved()) {
     gameOver = true;
-    clearInterval(timerInterval);
-    const msgEl = container.querySelector('.ns-msg');
+    if (timerInterval) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+    }
+    const root = getContainer();
+    if (!root) return;
+    const msgEl = root.querySelector('.ns-msg');
     if (msgEl) {
       msgEl.textContent = '完成！用了 ' + moves + ' 步';
+      msgEl.classList.remove('ns-lose');
       msgEl.classList.add('ns-win');
     }
-    const gameEl = container.querySelector('.ns-game');
+    const gameEl = root.querySelector('.ns-game') || root;
     if (gameEl) gameEl.classList.add('ns-win-anim');
-    setTimeout(() => { if (gameEl) gameEl.classList.remove('ns-win-anim'); }, 1000);
+    setTimeout(() => {
+      if (gameEl) gameEl.classList.remove('ns-win-anim');
+    }, 1000);
   }
 }
 
 function initGame() {
+  const root = getContainer();
+  if (!root) return;
   shuffle();
   selected = null;
   moves = 0;
   gameOver = false;
   startTime = Date.now();
-  if (timerInterval) clearInterval(timerInterval);
+  if (timerInterval) {
+    clearInterval(timerInterval);
+    timerInterval = null;
+  }
+  const msgEl = root.querySelector('.ns-msg');
+  if (msgEl) {
+    msgEl.textContent = '';
+    msgEl.classList.remove('ns-win', 'ns-lose');
+  }
+  render();
   timerInterval = setInterval(() => {
-    if (!gameOver) {
-      const timeEl = container.querySelector('.ns-time');
-      if (timeEl) {
-        const elapsed = Math.floor((Date.now() - startTime) / 1000);
-        timeEl.textContent = elapsed + 's';
-      }
+    if (gameOver) return;
+    const timeEl = root.querySelector('.ns-time');
+    if (timeEl) {
+      const elapsed = Math.floor((Date.now() - startTime) / 1000);
+      timeEl.textContent = elapsed + 's';
     }
   }, 1000);
-  render();
-  const msgEl = container.querySelector('.ns-msg');
-  if (msgEl) {
-    msgEl.textContent = '点击两个数字交换位置，按顺序排好';
-    msgEl.classList.remove('ns-win', 'ns-lose');
+}
+
+function bindEvents() {
+  const root = getContainer();
+  if (!root) return;
+  const restartBtn = root.querySelector('.ns-restart');
+  if (restartBtn) {
+    restartBtn.addEventListener('click', initGame);
   }
 }
 
-function buildUI() {
-  if (!container) return;
-  container.innerHTML = '';
-  const gameEl = document.createElement('div');
-  gameEl.className = 'ns-game';
-  gameEl.innerHTML = '<div class="ns-header"><div class="ns-stats"><span>步数</span><span class="ns-moves">0</span><span>时间</span><span class="ns-time">0s</span></div><button class="ns-btn ns-restart">重新开始</button></div><div class="ns-grid"></div><div class="ns-msg">点击两个数字交换位置，按顺序排好</div>';
-  container.appendChild(gameEl);
-  const restartBtn = gameEl.querySelector('.ns-restart');
-  if (restartBtn) restartBtn.addEventListener('click', initGame);
+function startGame() {
+  bindEvents();
   initGame();
 }
 
-buildUI();
-
-container.addEventListener('keydown', (e) => {
-  if (e.key === 'r' || e.key === 'R') {
-    initGame();
-  }
-});
-container.tabIndex = 0;
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', startGame, { once: true });
+} else {
+  startGame();
+}
 }

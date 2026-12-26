@@ -268,7 +268,7 @@ body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background
 /* === g72251d0e === */
 .ms-game { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: #f8f9fc; padding: 20px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; max-width: 680px; margin: 0 auto; } .ms-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; } .ms-title { font-size: 20px; font-weight: 600; color: #1e293b; } .ms-controls { display: flex; gap: 8px; } .ms-btn { border: 1px solid #e2e8f0; background: #ffffff; color: #1e293b; padding: 6px 14px; border-radius: 6px; cursor: pointer; font-size: 14px; font-family: inherit; } .ms-btn:hover { background: #f1f5f9; } .ms-btn:active { transform: scale(0.97); } .ms-board { display: inline-grid; gap: 2px; background: #e2e8f0; padding: 2px; border-radius: 4px; } .ms-cell { width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 2px; cursor: pointer; user-select: none; transition: background 0.1s; } .ms-cell:hover { background: #f1f5f9; } .ms-cell.revealed { background: #f8f9fc; border-color: #cbd5e1; cursor: default; } .ms-cell.flagged { background: #fef9c3; color: #f59e0b; } .ms-cell.mine { background: #fee2e2; color: #ef4444; } .ms-cell.mine-hit { background: #fecaca; } .ms-cell.n1 { color: #3b82f6; } .ms-cell.n2 { color: #10b981; } .ms-cell.n3 { color: #ef4444; } .ms-cell.n4 { color: #7c3aed; } .ms-cell.n5 { color: #f59e0b; } .ms-cell.n6 { color: #06b6d4; } .ms-cell.n7 { color: #1e293b; } .ms-cell.n8 { color: #64748b; } .ms-status { display: flex; align-items: center; gap: 12px; font-size: 14px; color: #64748b; margin-top: 12px; } .ms-status span { font-weight: 600; color: #1e293b; }
 /* === g75cd4aee === */
-.ns-game{max-width:680px;margin:0 auto;padding:20px;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:#f8f9fc;border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,0.04);border:1px solid #e2e8f0;color:#1e293b;user-select:none}.ns-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px}.ns-stats{display:flex;gap:20px;font-size:15px;color:#64748b}.ns-stats span{font-weight:600;color:#1e293b;min-width:40px;display:inline-block;text-align:center}.ns-btn{padding:8px 18px;border-radius:8px;border:1px solid #e2e8f0;background:#ffffff;color:#1e293b;font-size:14px;font-weight:500;cursor:pointer;transition:all 0.15s;font-family:inherit}.ns-btn:hover{background:#f1f5f9;border-color:#cbd5e1}.ns-btn:active{transform:scale(0.97)}.ns-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}.ns-cell{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;border-radius:10px;font-size:clamp(18px,5vw,28px);font-weight:600;color:#ffffff;cursor:pointer;transition:all 0.15s;border:2px solid transparent;box-shadow:0 2px 6px rgba(0,0,0,0.06)}.ns-cell:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,0.1)}.ns-cell.ns-selected{border-color:#1e293b;transform:scale(1.05);box-shadow:0 0 0 3px rgba(124,58,237,0.3)}.ns-cell.ns-correct{animation:ns-pop 0.3s ease}.ns-cell.ns-empty{background:#f1f5f9;cursor:default;color:transparent;box-shadow:none;border:1px dashed #cbd5e1}.ns-cell.ns-empty:hover{transform:none;box-shadow:none}.ns-msg{text-align:center;font-size:16px;min-height:28px;color:#64748b;margin-top:8px;transition:all 0.3s}.ns-msg.ns-win{color:#10b981;font-weight:600;animation:ns-pulse 0.6s ease}.ns-msg.ns-lose{color:#ef4444;font-weight:600}.ns-footer{display:flex;justify-content:center;margin-top:16px}.ns-win-anim{animation:ns-celebrate 0.8s ease}@keyframes ns-pop{0%{transform:scale(1)}50%{transform:scale(1.15)}100%{transform:scale(1)}}@keyframes ns-pulse{0%{opacity:0.4}50%{opacity:1}100%{opacity:1}}@keyframes ns-celebrate{0%{transform:scale(1)}30%{transform:scale(1.03)}60%{transform:scale(0.98)}100%{transform:scale(1)}}@media(max-width:480px){.ns-game{padding:14px}.ns-grid{gap:6px}.ns-cell{font-size:clamp(14px,5vw,22px);border-radius:8px}.ns-stats{font-size:13px;gap:12px}}
+.ns-game{max-width:680px;margin:0 auto;padding:20px;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:#ffffff;border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,0.04);border:1px solid #e2e8f0;color:#1e293b;user-select:none;box-sizing:border-box}.ns-game *{box-sizing:border-box}.ns-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px}.ns-stats{display:flex;gap:20px;font-size:15px;color:#64748b;flex-wrap:wrap}.ns-stats span{font-weight:600;color:#1e293b;min-width:40px;display:inline-block;text-align:center}.ns-btn{padding:8px 18px;border-radius:8px;border:1px solid #e2e8f0;background:#ffffff;color:#1e293b;font-size:14px;font-weight:500;cursor:pointer;transition:all 0.15s;font-family:inherit}.ns-btn:hover{background:#f1f5f9;border-color:#cbd5e1}.ns-btn:active{transform:scale(0.97)}.ns-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}.ns-cell{aspect-ratio:1/1;min-width:0;display:flex;align-items:center;justify-content:center;border-radius:10px;font-size:clamp(18px,5vw,28px);font-weight:600;color:#ffffff;cursor:pointer;transition:all 0.15s;border:2px solid transparent;box-shadow:0 2px 6px rgba(0,0,0,0.06);overflow:hidden}.ns-cell:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,0.1)}.ns-cell.ns-selected{border-color:#1e293b;transform:scale(1.05);box-shadow:0 0 0 3px rgba(124,58,237,0.3)}.ns-cell.ns-correct{animation:ns-pop 0.3s ease}.ns-cell.ns-empty{background:#f1f5f9;cursor:default;color:transparent;box-shadow:none;border:1px dashed #cbd5e1}.ns-cell.ns-empty:hover{transform:none;box-shadow:none}.ns-msg{text-align:center;font-size:16px;min-height:28px;color:#64748b;margin-top:8px;transition:all 0.3s}.ns-msg.ns-win{color:#10b981;font-weight:600;animation:ns-pulse 0.6s ease}.ns-msg.ns-lose{color:#ef4444;font-weight:600}.ns-footer{display:flex;justify-content:center;margin-top:16px}.ns-win-anim{animation:ns-celebrate 0.8s ease}@keyframes ns-pop{0%{transform:scale(1)}50%{transform:scale(1.15)}100%{transform:scale(1)}}@keyframes ns-pulse{0%{opacity:1}50%{opacity:0.6}100%{opacity:1}}@keyframes ns-celebrate{0%{transform:scale(1)}50%{transform:scale(1.02)}100%{transform:scale(1)}}@media (max-width:480px){.ns-game{padding:14px}.ns-grid{gap:8px}.ns-stats{gap:12px;font-size:14px}}
 /* === g7836f25a === */
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:#f8f9fc;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;color:#1e293b}#g2048-wrap{padding:14px;max-width:680px;margin:0 auto}.g2048-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}.g2048-scorebox{display:flex;gap:8px}.g2048-score{background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:6px 14px;text-align:center;min-width:76px}.g2048-score b{display:block;font-size:17px;line-height:1.2}.g2048-score span{font-size:11px;color:#64748b}.g2048-btn{background:#7c3aed;color:#fff;border:none;border-radius:8px;padding:9px 16px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;transition:background .15s}.g2048-btn:hover{background:#6d28d9}.g2048-btn.alt{background:#fff;color:#7c3aed;border:1px solid #e2e8f0}.g2048-btn.alt:hover{background:#f1f5f9}.g2048-grid{position:relative;background:#eef2f7;border-radius:10px;padding:8px;touch-action:none;user-select:none}.g2048-row{display:flex;gap:8px;margin-bottom:8px}.g2048-row:last-child{margin-bottom:0}.g2048-cell{flex:1;aspect-ratio:1/1;background:#fff;border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:clamp(16px,5.5vw,26px);transition:background .12s,color .12s;overflow:hidden}.g2048-overlay{position:absolute;inset:8px;border-radius:10px;background:rgba(248,249,252,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;z-index:5;opacity:0;pointer-events:none;transition:opacity .25s}.g2048-overlay.show{opacity:1;pointer-events:auto}.g2048-overlay h2{margin:0;font-size:24px}.g2048-overlay p{margin:0;color:#64748b;font-size:14px}.g2048-hint{text-align:center;color:#64748b;font-size:12px;margin-top:10px}
 /* === g7836f25a_2 === */
@@ -6642,10 +6642,23 @@ const BOARD_SIZE = 10;
 }
 // === g75cd4aee ===
 function init_g75cd4aee(container) {
-const size = 4; const total = size * size; let grid = []; let selected = null; let moves = 0; let gameOver = false; let startTime = 0; let timerInterval = null;
+const size = 4;
+const total = size * size;
+let grid = [];
+let selected = null;
+let moves = 0;
+let gameOver = false;
+let startTime = 0;
+let timerInterval = null;
+let container = null;
+
+function getContainer() {
+  if (!container) container = document.querySelector('.ns-game');
+  return container;
+}
 
 function shuffle() {
-  grid = Array.from({length: total}, (_, i) => i);
+  grid = Array.from({ length: total }, (_, i) => i);
   for (let i = total - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [grid[i], grid[j]] = [grid[j], grid[i]];
@@ -6666,8 +6679,9 @@ function getColor(num) {
 }
 
 function render() {
-  if (!container) return;
-  const gridEl = container.querySelector('.ns-grid');
+  const root = getContainer();
+  if (!root) return;
+  const gridEl = root.querySelector('.ns-grid');
   if (!gridEl) return;
   gridEl.innerHTML = '';
   for (let i = 0; i < total; i++) {
@@ -6687,17 +6701,18 @@ function render() {
     cell.addEventListener('click', () => handleClick(i));
     gridEl.appendChild(cell);
   }
-  const movesEl = container.querySelector('.ns-moves');
+  const movesEl = root.querySelector('.ns-moves');
   if (movesEl) movesEl.textContent = moves;
-  const timeEl = container.querySelector('.ns-time');
+  const timeEl = root.querySelector('.ns-time');
   if (timeEl) {
-    const elapsed = Math.floor((Date.now() - startTime) / 1000);
+    const elapsed = startTime ? Math.floor((Date.now() - startTime) / 1000) : 0;
     timeEl.textContent = elapsed + 's';
   }
 }
 
 function handleClick(idx) {
   if (gameOver) return;
+  if (idx < 0 || idx >= total) return;
   const val = grid[idx];
   if (val === total - 1) return;
   if (selected === null) {
@@ -6722,62 +6737,73 @@ function handleClick(idx) {
   render();
   if (isSolved()) {
     gameOver = true;
-    clearInterval(timerInterval);
-    const msgEl = container.querySelector('.ns-msg');
+    if (timerInterval) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+    }
+    const root = getContainer();
+    if (!root) return;
+    const msgEl = root.querySelector('.ns-msg');
     if (msgEl) {
       msgEl.textContent = '完成！用了 ' + moves + ' 步';
+      msgEl.classList.remove('ns-lose');
       msgEl.classList.add('ns-win');
     }
-    const gameEl = container.querySelector('.ns-game');
+    const gameEl = root.querySelector('.ns-game') || root;
     if (gameEl) gameEl.classList.add('ns-win-anim');
-    setTimeout(() => { if (gameEl) gameEl.classList.remove('ns-win-anim'); }, 1000);
+    setTimeout(() => {
+      if (gameEl) gameEl.classList.remove('ns-win-anim');
+    }, 1000);
   }
 }
 
 function initGame() {
+  const root = getContainer();
+  if (!root) return;
   shuffle();
   selected = null;
   moves = 0;
   gameOver = false;
   startTime = Date.now();
-  if (timerInterval) clearInterval(timerInterval);
+  if (timerInterval) {
+    clearInterval(timerInterval);
+    timerInterval = null;
+  }
+  const msgEl = root.querySelector('.ns-msg');
+  if (msgEl) {
+    msgEl.textContent = '';
+    msgEl.classList.remove('ns-win', 'ns-lose');
+  }
+  render();
   timerInterval = setInterval(() => {
-    if (!gameOver) {
-      const timeEl = container.querySelector('.ns-time');
-      if (timeEl) {
-        const elapsed = Math.floor((Date.now() - startTime) / 1000);
-        timeEl.textContent = elapsed + 's';
-      }
+    if (gameOver) return;
+    const timeEl = root.querySelector('.ns-time');
+    if (timeEl) {
+      const elapsed = Math.floor((Date.now() - startTime) / 1000);
+      timeEl.textContent = elapsed + 's';
     }
   }, 1000);
-  render();
-  const msgEl = container.querySelector('.ns-msg');
-  if (msgEl) {
-    msgEl.textContent = '点击两个数字交换位置，按顺序排好';
-    msgEl.classList.remove('ns-win', 'ns-lose');
+}
+
+function bindEvents() {
+  const root = getContainer();
+  if (!root) return;
+  const restartBtn = root.querySelector('.ns-restart');
+  if (restartBtn) {
+    restartBtn.addEventListener('click', initGame);
   }
 }
 
-function buildUI() {
-  if (!container) return;
-  container.innerHTML = '';
-  const gameEl = document.createElement('div');
-  gameEl.className = 'ns-game';
-  gameEl.innerHTML = '<div class="ns-header"><div class="ns-stats"><span>步数</span><span class="ns-moves">0</span><span>时间</span><span class="ns-time">0s</span></div><button class="ns-btn ns-restart">重新开始</button></div><div class="ns-grid"></div><div class="ns-msg">点击两个数字交换位置，按顺序排好</div>';
-  container.appendChild(gameEl);
-  const restartBtn = gameEl.querySelector('.ns-restart');
-  if (restartBtn) restartBtn.addEventListener('click', initGame);
+function startGame() {
+  bindEvents();
   initGame();
 }
 
-buildUI();
-
-container.addEventListener('keydown', (e) => {
-  if (e.key === 'r' || e.key === 'R') {
-    initGame();
-  }
-});
-container.tabIndex = 0;
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', startGame, { once: true });
+} else {
+  startGame();
+}
 }
 // === g7836f25a ===
 function init_g7836f25a(container) {
