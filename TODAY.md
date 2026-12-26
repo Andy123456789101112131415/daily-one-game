@@ -1,8 +1,8 @@
-# 今日游戏: 数字连点 Number TAP
+# 今日游戏: 数字归位 Number Sort
 
 > 做一个有趣的网页小游戏
 
-类型名: `gcd875789`
-审查: 1. 修复原JS被截断导致的语法错误与未定义引用（setTime、endGame、startGame、resetGame等），补全完整逻辑。2. 修复handleClick中错误点击无扣分/无反馈的问题，增加扣分与抖动动画移除。3. 修复计时器未清理导致的内存泄漏与重复计时，新增clearTimer并在结束/重置时调用。4. 修复重来按钮不彻底的问题：重置分数、进度、时间、棋盘、遮罩与计时器。5. 修复胜利/失败无法触发的问题，新增endGame并支持再玩一次。6. 修复layoutNumbers中坐标可能为负/越界的问题，使用maxX/maxY并处理board尺寸为0的情况。7. 修复generateNumbers在board尺寸为0时count异常的问题，增加兜底尺寸。8. 补全被截断的CSS（.nt-btn.nt-secondary、.nt-timebar、.nt-footer、.nt-progress、.nt-reset等），并增加响应式媒体查询避免小屏溢出。9. 为按钮添加type="button"，避免表单默认行为。10. 保持白色简洁主题，无花哨元素。
+类型名: `g75cd4aee`
+审查: 1. 修复 container 未定义：新增 container 变量与 getContainer()，并在 DOMContentLoaded 后启动游戏。2. 修复 initGame 中 setInterval 回调缺少闭合括号/花括号导致的语法错误，并补全定时器逻辑。3. 重置时清除旧定时器并置空，避免重复计时器泄漏；重置消息文本与 win/lose 类。4. 新增 bindEvents() 绑定 .ns-restart 重来按钮，确保重置彻底。5. 修复胜利动画选择器：原代码在 .ns-game 内查找 .ns-game 永远为 null，改为 root 或 root.querySelector('.ns-game')。6. 增加索引边界检查，避免数组越界。7. 修复 CSS 中 @keyframes ns-pulse 被截断的问题，并补全 ns-celebrate 动画。8. CSS 改为简洁白色主题，增加 box-sizing、minmax(0,1fr) 与移动端媒体查询，避免网格溢出和响应式断裂。9. 渲染时对 startTime 为 0 的情况做保护，避免显示异常时间。
 
 打开 platform.html 即可游玩！
