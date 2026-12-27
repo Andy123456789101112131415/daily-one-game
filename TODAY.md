@@ -1,8 +1,8 @@
-# 今日游戏: 数字归位 Number Sort
+# 今日游戏: 记忆矩阵 Memory Matrix
 
 > 做一个有趣的网页小游戏
 
-类型名: `g75cd4aee`
-审查: 1. 修复 container 未定义：新增 container 变量与 getContainer()，并在 DOMContentLoaded 后启动游戏。2. 修复 initGame 中 setInterval 回调缺少闭合括号/花括号导致的语法错误，并补全定时器逻辑。3. 重置时清除旧定时器并置空，避免重复计时器泄漏；重置消息文本与 win/lose 类。4. 新增 bindEvents() 绑定 .ns-restart 重来按钮，确保重置彻底。5. 修复胜利动画选择器：原代码在 .ns-game 内查找 .ns-game 永远为 null，改为 root 或 root.querySelector('.ns-game')。6. 增加索引边界检查，避免数组越界。7. 修复 CSS 中 @keyframes ns-pulse 被截断的问题，并补全 ns-celebrate 动画。8. CSS 改为简洁白色主题，增加 box-sizing、minmax(0,1fr) 与移动端媒体查询，避免网格溢出和响应式断裂。9. 渲染时对 startTime 为 0 的情况做保护，避免显示异常时间。
+类型名: `g35efe7db`
+审查: 1. 补全被截断的JS逻辑：实现不匹配时的翻转回退、锁定、错误动画与解锁；实现winGame和resetGame，确保可胜利且重置彻底。2. 修复CSS截断：补全.mm-open::after等遮罩隐藏规则、span层级、消息样式、响应式与shake动画。3. 修复变量/边界：增加flipTimer管理、索引越界与NaN校验、卡片存在性校验，避免null引用和数组越界。4. 事件与内存：重新开始时清理定时器与翻转定时器，避免旧回调影响新局；重新开始按钮正确绑定。5. 交互：不匹配时短暂显示错误并锁定，防止快速点击造成状态错乱；匹配后正确更新步数、配对数和胜利状态。6. UI保持简洁白色主题，无花哨元素。
 
 打开 platform.html 即可游玩！
