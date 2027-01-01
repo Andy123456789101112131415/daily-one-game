@@ -1,8 +1,8 @@
-# 今日游戏: 数字华容道 Number Slide
+# 今日游戏: 数字华容道 / Number Slide
 
 > 做一个有趣的网页小游戏
 
-类型名: `gd07d6fd5_19`
-审查: 1. 修复CSS被截断问题，补全 .ns-win-overlay/.ns-win-card 等样式，并增加 .ns-show 显示类；2. 修复胜利遮罩默认显示导致页面被覆盖的问题；3. 补全被截断的 JS（updateStats/计时器/渲染/胜利/重置/提示/键盘事件等）；4. 修复 shuffleBoard 可能生成无解局面：增加 isSolvable 校验并限制重试次数，避免死循环；5. 修复 isSolved 未校验空格位置的问题；6. 修复计时器未启动/未停止及重置不彻底的问题，重置时清除 overlay、步数、时间并重新洗牌；7. 修复按钮文案缺少重来标识，改为“🔄 重新开始”；8. 修复棋盘未设置 grid-template 导致布局异常，并增加响应式与溢出处理；9. 修复键盘方向键逻辑（按空格位置反推可移动方块），并防止越界；10. 修复事件监听器重复绑定/内存泄漏风险：每次 renderBoard 重建按钮时旧节点被移除，监听器随节点释放；全局键盘监听只绑定一次；11. 修复空块可点击/可聚焦问题，设置 pointer-events、tabIndex 与 aria-hidden；12. 修复提示功能在无候选时可能越界的问题，并选择更接近目标位置的方块。
+类型名: `g5eabda53_5`
+审查: 1. 补全被截断的CSS（ns-shake关键帧、媒体查询）并修复布局：为board加overflow:hidden、grid/tile加min-width/min-height:0防止溢出，win遮罩加padding与文本居中，移动端缩小间距与字号。2. 补全被截断的JS：补全bindKeys中tr/tc计算与越界判断，补全container变量定义（原代码container未定义导致null引用）。3. 修复shuffle可能死循环：改为do-while并限制尝试次数，避免极端情况下无限递归。4. 修复bestTime判断：原`!bestTime`在bestTime为0时误判，改为`bestTime === null`。5. 修复计时器：startTimer先stopTimer防止重复interval泄漏；win时同步更新timeEl显示最终用时。6. 修复重置不彻底：reset中先stopTimer再startTimer，确保旧定时器被清理。7. 为container设置tabindex=0使键盘事件可触发，并保留restart/winRestart按钮绑定。8. handleClick增加索引边界检查，防止越界访问。9. 保持简洁白色主题，无花哨元素。
 
 打开 platform.html 即可游玩！
