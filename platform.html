@@ -1166,6 +1166,8 @@ body{margin:0;padding:0;background:#f8f9fc;font-family:'Segoe UI',system-ui,-app
   color: #7c3aed;
   font-weight: 600;
 }
+/* === gdde7cd56_8 === */
+.nm-wrap{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:#f8f9fc;color:#1e293b;padding:16px;border-radius:12px;max-width:680px;margin:0 auto;box-sizing:border-box;user-select:none}.nm-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px}.nm-title{font-size:18px;font-weight:600;color:#1e293b}.nm-stats{display:flex;gap:16px;font-size:14px;color:#64748b}.nm-stats span{font-weight:600;color:#1e293b}.nm-grid{display:grid;gap:6px;margin-bottom:16px;justify-content:center}.nm-cell{display:flex;align-items:center;justify-content:center;background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;font-size:18px;font-weight:600;color:#1e293b;cursor:pointer;transition:background 0.15s,border-color 0.15s,transform 0.1s;aspect-ratio:1;min-width:40px;min-height:40px}.nm-cell:hover{background:#f1f5f9;border-color:#cbd5e1}.nm-cell.nm-current{background:#7c3aed;color:#ffffff;border-color:#7c3aed;transform:scale(1.05);box-shadow:0 2px 8px rgba(124,58,237,0.3)}.nm-cell.nm-visited{background:#ede9fe;color:#7c3aed;border-color:#c4b5fd}.nm-cell.nm-done{background:#10b981;color:#ffffff;border-color:#10b981}.nm-cell.nm-wrong{background:#ef4444;color:#ffffff;border-color:#ef4444;animation:nm-shake 0.3s ease}.nm-cell.nm-hint{background:#fef3c7;border-color:#f59e0b;animation:nm-pulse 0.8s ease infinite}.nm-cell.nm-start{background:#06b6d4;color:#ffffff;border-color:#06b6d4}.nm-cell.nm-end{background:#f59e0b;color:#ffffff;border-color:#f59e0b}.nm-cell.nm-empty{background:#f8f9fc;border-style:dashed;cursor:default;pointer-events:none}.nm-footer{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.nm-btn{font-family:inherit;font-size:14px;font-weight:600;padding:8px 18px;border-radius:8px;border:1px solid #e2e8f0;background:#ffffff;color:#1e293b;cursor:pointer;transition:background 0.15s,border-color 0.15s}.nm-btn:hover{background:#f1f5f9;border-color:#cbd5e1}.nm-btn.nm-primary{background:#7c3aed;color:#ffffff;border-color:#7c3aed}.nm-btn.nm-primary:hover{background:#6d28d9}.nm-btn.nm-danger{background:#ef4444;color:#ffffff;border-color:#ef4444}.nm-btn.nm-danger:hover{background:#dc2626}.nm-msg{text-align:center;font-size:14px;color:#64748b;min-height:20px;margin-bottom:8px;transition:color 0.3s}.nm-msg.nm-win{color:#10b981;font-weight:600;animation:nm-pop 0.5s ease}.nm-msg.nm-lose{color:#ef4444;font-weight:600;animation:nm-pop 0.5s ease}.nm-overlay{position:absolute;top:0;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;background:rgba(248,249,252,0.9);border-radius:12px;font-size:24px;font-weight:700;opacity:0;pointer-events:none;transition:opacity 0.3s}.nm-overlay.nm-show{opacity:1;pointer-events:auto}.nm-overlay.nm-win-text{color:#10b981}.nm-overlay.nm-lose-text{color:#ef4444}@keyframes nm-shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}@keyframes nm-pulse{0%,100%{opacity:1}50%{opacity:0.6}}@keyframes nm-pop{0%{transform:scale(0.8)}50%{transform:scale(1.1)}100%{transform:scale(1)}}@media(max-width:480px){.nm-wrap{padding:10px}.nm-cell{font-size:14px;min-width:32px;min-height:32px;border-radius:6px}.nm-title{font-size:15px}.nm-stats{font-size:12px;gap:10px}.nm-btn{font-size:12px;padding:6px 12px}}
 /* === ge6ac44a1 === */
 .m2048-wrap{width:100%;max-width:100%;box-sizing:border-box;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;color:#1e293b;user-select:none;-webkit-user-select:none;padding:4px}
 .m2048-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap}
@@ -2236,6 +2238,13 @@ body{margin:0;padding:0;background:#f8f9fc;font-family:'Segoe UI',system-ui,-app
       <div class="tags">数字迷宫，挑战逻辑</div>
     </div>
   </div>
+<div class="game-card" onclick="openGame('gdde7cd56_8')">
+    <div class="thumb"><svg viewBox='0 0 56 56' xmlns='http://www.w3.org/2000/svg'><rect width='56' height='56' rx='8' fill='#f8f9fc'/><rect x='8' y='8' width='12' height='12' rx='2' fill='#7c3aed'/><rect x='22' y='8' width='12' height='12' rx='2' fill='#e2e8f0'/><rect x='36' y='8' width='12' height='12' rx='2' fill='#e2e8f0'/><rect x='8' y='22' width='12' height='12' rx='2' fill='#e2e8f0'/><rect x='22' y='22' width='12' height='12' rx='2' fill='#06b6d4'/><rect x='36' y='22' width='12' height='12' rx='2' fill='#e2e8f0'/><rect x='8' y='36' width='12' height='12' rx='2' fill='#e2e8f0'/><rect x='22' y='36' width='12' height='12' rx='2' fill='#e2e8f0'/><rect x='36' y='36' width='12' height='12' rx='2' fill='#10b981'/><text x='14' y='18' font-size='8' fill='white' text-anchor='middle' font-family='sans-serif'>1</text><text x='28' y='32' font-size='8' fill='white' text-anchor='middle' font-family='sans-serif'>2</text><text x='42' y='46' font-size='8' fill='white' text-anchor='middle' font-family='sans-serif'>3</text></svg></div>
+    <div class="info">
+      <div class="name">数字迷宫 Number Maze</div>
+      <div class="tags">数字迷宫挑战</div>
+    </div>
+  </div>
 <div class="game-card" onclick="openGame('ge6ac44a1')">
     <div class="thumb"><svg viewBox='0 0 56 56' xmlns='http://www.w3.org/2000/svg'><rect width='56' height='56' rx='8' fill='#f8f9fc'/><rect x='6' y='6' width='21' height='21' rx='4' fill='#ede9fe'/><text x='16.5' y='21' font-size='11' font-family='system-ui' font-weight='700' fill='#7c3aed' text-anchor='middle'>2</text><rect x='29' y='6' width='21' height='21' rx='4' fill='#cffafe'/><text x='39.5' y='21' font-size='11' font-family='system-ui' font-weight='700' fill='#06b6d4' text-anchor='middle'>4</text><rect x='6' y='29' width='21' height='21' rx='4' fill='#d1fae5'/><text x='16.5' y='44' font-size='11' font-family='system-ui' font-weight='700' fill='#10b981' text-anchor='middle'>8</text><rect x='29' y='29' width='21' height='21' rx='4' fill='#fef3c7'/><text x='39.5' y='44' font-size='10' font-family='system-ui' font-weight='700' fill='#f59e0b' text-anchor='middle'>16</text></svg></div>
     <div class="info">
@@ -2466,6 +2475,7 @@ function openGame(type) {
     gdde7cd56_5: '数字迷宫 Number Maze',
     gdde7cd56_6: '数字迷宫 Number Maze',
     gdde7cd56_7: '数字迷宫 Number Maze',
+    gdde7cd56_8: '数字迷宫 Number Maze',
     ge6ac44a1: '数字合成 2048 | 2048 Merge',
     gf2be41e2: 'Color Memory',
     gf2c90829: 'RGB Color Guess',
@@ -2608,6 +2618,7 @@ function openGame(type) {
   else if (type === 'gdde7cd56_5') init_gdde7cd56_5(content);
   else if (type === 'gdde7cd56_6') init_gdde7cd56_6(content);
   else if (type === 'gdde7cd56_7') init_gdde7cd56_7(content);
+  else if (type === 'gdde7cd56_8') init_gdde7cd56_8(content);
   else if (type === 'ge6ac44a1') init_ge6ac44a1(content);
   else if (type === 'gf2be41e2') init_gf2be41e2(content);
   else if (type === 'gf2c90829') init_gf2c90829(content);
@@ -13728,6 +13739,185 @@ nmResetBtn.addEventListener('click', nmInitGame);
 document.addEventListener('keydown', nmHandleKeydown);
 
 nmInitGame();
+}
+// === gdde7cd56_8 ===
+function init_gdde7cd56_8(container) {
+function initGame(container) {
+  var wrap = document.createElement('div');
+  wrap.className = 'nm-wrap';
+  wrap.style.position = 'relative';
+  wrap.innerHTML = '<div class="nm-header"><div class="nm-title">数字迷宫</div><div class="nm-stats"><div>步数 <span id="nm-moves">0</span></div><div>最高 <span id="nm-best">0</span></div></div></div><div class="nm-msg" id="nm-msg">按数字顺序点击相邻格子</div><div class="nm-grid" id="nm-grid"></div><div class="nm-footer"><button class="nm-btn nm-primary" id="nm-restart">重新开始</button><button class="nm-btn" id="nm-hint">提示</button></div><div class="nm-overlay" id="nm-overlay"></div>';
+  container.appendChild(wrap);
+
+  var gridEl = wrap.querySelector('#nm-grid');
+  var movesEl = wrap.querySelector('#nm-moves');
+  var bestEl = wrap.querySelector('#nm-best');
+  var msgEl = wrap.querySelector('#nm-msg');
+  var overlayEl = wrap.querySelector('#nm-overlay');
+  var restartBtn = wrap.querySelector('#nm-restart');
+  var hintBtn = wrap.querySelector('#nm-hint');
+
+  var size = 4;
+  var totalCells = size * size;
+  var grid = [];
+  var currentIndex = 0;
+  var moves = 0;
+  var best = 0;
+  var gameOver = false;
+  var hintTimer = null;
+  var hintCell = null;
+
+  function generateGrid() {
+    var nums = [];
+    for (var i = 0; i < totalCells; i++) nums.push(i);
+    for (var i = nums.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = nums[i]; nums[i] = nums[j]; nums[j] = t;
+    }
+    grid = [];
+    for (var r = 0; r < size; r++) {
+      var row = [];
+      for (var c = 0; c < size; c++) {
+        row.push(nums[r * size + c]);
+      }
+      grid.push(row);
+    }
+  }
+
+  function findPos(num) {
+    for (var r = 0; r < size; r++) {
+      for (var c = 0; c < size; c++) {
+        if (grid[r][c] === num) return { r: r, c: c };
+      }
+    }
+    return null;
+  }
+
+  function isAdjacent(a, b) {
+    var dr = Math.abs(a.r - b.r);
+    var dc = Math.abs(a.c - b.c);
+    return (dr + dc) === 1;
+  }
+
+  function render() {
+    gridEl.innerHTML = '';
+    gridEl.style.gridTemplateColumns = 'repeat(' + size + ', 1fr)';
+    for (var r = 0; r < size; r++) {
+      for (var c = 0; c < size; c++) {
+        var cell = document.createElement('div');
+        cell.className = 'nm-cell';
+        cell.textContent = grid[r][c];
+        cell.dataset.r = r;
+        cell.dataset.c = c;
+        if (grid[r][c] === 0) cell.classList.add('nm-start');
+        if (grid[r][c] === totalCells - 1) cell.classList.add('nm-end');
+        if (grid[r][c] === currentIndex) {
+          if (gameOver) cell.classList.add('nm-done');
+          else cell.classList.add('nm-current');
+        } else if (grid[r][c] < currentIndex) {
+          cell.classList.add('nm-visited');
+        }
+        gridEl.appendChild(cell);
+      }
+    }
+    movesEl.textContent = moves;
+    bestEl.textContent = best;
+  }
+
+  function handleClick(e) {
+    if (gameOver) return;
+    var cell = e.target.closest('.nm-cell');
+    if (!cell) return;
+    var r = parseInt(cell.dataset.r, 10);
+    var c = parseInt(cell.dataset.c, 10);
+    var num = grid[r][c];
+    var curPos = findPos(currentIndex);
+    if (num === currentIndex + 1 && isAdjacent(curPos, { r: r, c: c })) {
+      currentIndex++;
+      moves++;
+      if (currentIndex === totalCells - 1) {
+        gameOver = true;
+        if (best === 0 || moves < best) best = moves;
+        msgEl.textContent = '通关！用了 ' + moves + ' 步';
+        msgEl.className = 'nm-msg nm-win';
+        showOverlay('胜利！', 'nm-win-text');
+      } else {
+        msgEl.textContent = '下一步：' + (currentIndex + 1);
+        msgEl.className = 'nm-msg';
+      }
+      render();
+    } else if (num === currentIndex + 1) {
+      cell.classList.add('nm-wrong');
+      setTimeout(function () { cell.classList.remove('nm-wrong'); }, 350);
+      msgEl.textContent = '必须点击相邻的格子';
+    } else {
+      cell.classList.add('nm-wrong');
+      setTimeout(function () { cell.classList.remove('nm-wrong'); }, 350);
+      msgEl.textContent = '请点击数字 ' + (currentIndex + 1);
+    }
+  }
+
+  function showOverlay(text, cls) {
+    overlayEl.textContent = text;
+    overlayEl.className = 'nm-overlay nm-show ' + cls;
+  }
+
+  function hideOverlay() {
+    overlayEl.className = 'nm-overlay';
+  }
+
+  function hint() {
+    if (gameOver) return;
+    if (hintCell) {
+      hintCell.classList.remove('nm-hint');
+      hintCell = null;
+    }
+    var target = currentIndex + 1;
+    var pos = findPos(target);
+    if (!pos) return;
+    var curPos = findPos(currentIndex);
+    if (!isAdjacent(curPos, pos)) {
+      msgEl.textContent = '目标不在相邻位置，请重新开始';
+      return;
+    }
+    var cells = gridEl.querySelectorAll('.nm-cell');
+    for (var i = 0; i < cells.length; i++) {
+      var r = parseInt(cells[i].dataset.r, 10);
+      var c = parseInt(cells[i].dataset.c, 10);
+      if (r === pos.r && c === pos.c) {
+        cells[i].classList.add('nm-hint');
+        hintCell = cells[i];
+        break;
+      }
+    }
+    if (hintTimer) clearTimeout(hintTimer);
+    hintTimer = setTimeout(function () {
+      if (hintCell) {
+        hintCell.classList.remove('nm-hint');
+        hintCell = null;
+      }
+    }, 2000);
+  }
+
+  function reset() {
+    gameOver = false;
+    currentIndex = 0;
+    moves = 0;
+    if (hintCell) { hintCell.classList.remove('nm-hint'); hintCell = null; }
+    if (hintTimer) { clearTimeout(hintTimer); hintTimer = null; }
+    hideOverlay();
+    msgEl.textContent = '按数字顺序点击相邻格子';
+    msgEl.className = 'nm-msg';
+    generateGrid();
+    render();
+  }
+
+  gridEl.addEventListener('click', handleClick);
+  restartBtn.addEventListener('click', reset);
+  hintBtn.addEventListener('click', hint);
+
+  reset();
+}
 }
 // === ge6ac44a1 ===
 function init_ge6ac44a1(container) {
