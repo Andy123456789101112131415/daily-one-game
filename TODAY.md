@@ -1,8 +1,8 @@
-# 今日游戏: 数字华容道 / Number Slide
+# 今日游戏: 数字迷宫 Number Maze
 
 > 做一个有趣的网页小游戏
 
-类型名: `g5eabda53_5`
-审查: 1. 补全被截断的CSS（ns-shake关键帧、媒体查询）并修复布局：为board加overflow:hidden、grid/tile加min-width/min-height:0防止溢出，win遮罩加padding与文本居中，移动端缩小间距与字号。2. 补全被截断的JS：补全bindKeys中tr/tc计算与越界判断，补全container变量定义（原代码container未定义导致null引用）。3. 修复shuffle可能死循环：改为do-while并限制尝试次数，避免极端情况下无限递归。4. 修复bestTime判断：原`!bestTime`在bestTime为0时误判，改为`bestTime === null`。5. 修复计时器：startTimer先stopTimer防止重复interval泄漏；win时同步更新timeEl显示最终用时。6. 修复重置不彻底：reset中先stopTimer再startTimer，确保旧定时器被清理。7. 为container设置tabindex=0使键盘事件可触发，并保留restart/winRestart按钮绑定。8. handleClick增加索引边界检查，防止越界访问。9. 保持简洁白色主题，无花哨元素。
+类型名: `gdde7cd56_8`
+审查: 1. 补全被截断的 CSS（nm-primary 颜色值、按钮 hover、overlay、动画、响应式）并修复 .nm-msg 缺失样式；2. 补全被截断的 JS（handleClick 中 parseInt 未完成、缺少胜利判定、提示、重开、事件绑定）；3. 修复变量作用域：generateGrid 中重复 var i 声明改为独立循环；4. 增加 findPos/isAdjacent 的 null 保护与点击坐标越界校验；5. 修复游戏逻辑：点击非下一数字或不相邻格子给出错误反馈，点击正确数字后更新 currentIndex/moves 并判定胜利；6. 修复最高分不更新：胜利时比较并写入 localStorage，初始化时读取；7. 修复提示定时器与错误动画定时器未清理导致的内存泄漏/残留状态，restart 时彻底清理；8. 增加 overlay 胜利弹窗与“再来一局”按钮，重开时隐藏并清空 overlay；9. 事件监听器统一绑定并返回 destroy 清理函数，避免重复绑定；10. 保持简洁白色主题，无花哨元素。
 
 打开 platform.html 即可游玩！
