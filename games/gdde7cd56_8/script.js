@@ -1,8 +1,8 @@
 function init_gdde7cd56_8(container) {
 function initGame(container) {
+  if (!container) return;
   var wrap = document.createElement('div');
   wrap.className = 'nm-wrap';
-  wrap.style.position = 'relative';
   wrap.innerHTML = '<div class="nm-header"><div class="nm-title">数字迷宫</div><div class="nm-stats"><div>步数 <span id="nm-moves">0</span></div><div>最高 <span id="nm-best">0</span></div></div></div><div class="nm-msg" id="nm-msg">按数字顺序点击相邻格子</div><div class="nm-grid" id="nm-grid"></div><div class="nm-footer"><button class="nm-btn nm-primary" id="nm-restart">重新开始</button><button class="nm-btn" id="nm-hint">提示</button></div><div class="nm-overlay" id="nm-overlay"></div>';
   container.appendChild(wrap);
 
@@ -23,6 +23,23 @@ function initGame(container) {
   var gameOver = false;
   var hintTimer = null;
   var hintCell = null;
+  var wrongTimer = null;
+
+  function loadBest() {
+    try {
+      var v = window.localStorage.getItem('nm-best');
+      best = v ? parseInt(v, 10) : 0;
+      if (isNaN(best) || best < 0) best = 0;
+    } catch (err) {
+      best = 0;
+    }
+  }
+
+  function saveBest() {
+    try {
+      window.localStorage.setItem('nm-best', String(best));
+    } catch (err) {}
+  }
 
   function generateGrid() {
     var nums = [];
@@ -51,9 +68,32 @@ function initGame(container) {
   }
 
   function isAdjacent(a, b) {
+    if (!a || !b) return false;
     var dr = Math.abs(a.r - b.r);
     var dc = Math.abs(a.c - b.c);
     return (dr + dc) === 1;
+  }
+
+  function clearHint() {
+    if (hintTimer) {
+      clearTimeout(hintTimer);
+      hintTimer = null;
+    }
+    if (hintCell && hintCell.parentNode) {
+      hintCell.classList.remove('nm-hint');
+    }
+    hintCell = null;
+  }
+
+  function clearWrong() {
+    if (wrongTimer) {
+      clearTimeout(wrongTimer);
+      wrongTimer = null;
+    }
+    var wrongs = gridEl.querySelectorAll('.nm-wrong');
+    for (var i = 0; i < wrongs.length; i++) {
+      wrongs[i].classList.remove('nm-wrong');
+    }
   }
 
   function render() {
@@ -81,98 +121,119 @@ function initGame(container) {
     bestEl.textContent = best;
   }
 
-  function handleClick(e) {
-    if (gameOver) return;
-    var cell = e.target.closest('.nm-cell');
-    if (!cell) return;
-    var r = parseInt(cell.dataset.r, 10);
-    var c = parseInt(cell.dataset.c, 10);
-    var num = grid[r][c];
-    var curPos = findPos(currentIndex);
-    if (num === currentIndex + 1 && isAdjacent(curPos, { r: r, c: c })) {
-      currentIndex++;
-      moves++;
-      if (currentIndex === totalCells - 1) {
-        gameOver = true;
-        if (best === 0 || moves < best) best = moves;
-        msgEl.textContent = '通关！用了 ' + moves + ' 步';
-        msgEl.className = 'nm-msg nm-win';
-        showOverlay('胜利！', 'nm-win-text');
-      } else {
-        msgEl.textContent = '下一步：' + (currentIndex + 1);
-        msgEl.className = 'nm-msg';
-      }
-      render();
-    } else if (num === currentIndex + 1) {
-      cell.classList.add('nm-wrong');
-      setTimeout(function () { cell.classList.remove('nm-wrong'); }, 350);
-      msgEl.textContent = '必须点击相邻的格子';
-    } else {
-      cell.classList.add('nm-wrong');
-      setTimeout(function () { cell.classList.remove('nm-wrong'); }, 350);
-      msgEl.textContent = '请点击数字 ' + (currentIndex + 1);
-    }
-  }
-
-  function showOverlay(text, cls) {
-    overlayEl.textContent = text;
-    overlayEl.className = 'nm-overlay nm-show ' + cls;
+  function showOverlay(title, text) {
+    overlayEl.innerHTML = '<div class="nm-overlay-box"><div class="nm-overlay-title">' + title + '</div><div class="nm-overlay-text">' + text + '</div><button class="nm-btn nm-primary" id="nm-overlay-restart">再来一局</button></div>';
+    overlayEl.classList.add('nm-show');
+    var btn = overlayEl.querySelector('#nm-overlay-restart');
+    if (btn) btn.addEventListener('click', restart);
   }
 
   function hideOverlay() {
-    overlayEl.className = 'nm-overlay';
+    overlayEl.classList.remove('nm-show');
+    overlayEl.innerHTML = '';
   }
 
-  function hint() {
-    if (gameOver) return;
-    if (hintCell) {
-      hintCell.classList.remove('nm-hint');
-      hintCell = null;
+  function finishGame() {
+    gameOver = true;
+    clearHint();
+    clearWrong();
+    if (best === 0 || moves < best) {
+      best = moves;
+      saveBest();
     }
-    var target = currentIndex + 1;
-    var pos = findPos(target);
-    if (!pos) return;
-    var curPos = findPos(currentIndex);
-    if (!isAdjacent(curPos, pos)) {
-      msgEl.textContent = '目标不在相邻位置，请重新开始';
+    render();
+    msgEl.textContent = '完成！共 ' + moves + ' 步';
+    showOverlay('🎉 恭喜完成！', '你用了 ' + moves + ' 步，最高纪录 ' + best + ' 步');
+  }
+
+  function handleClick(e) {
+    if (gameOver) return;
+    var cell = e.target.closest('.nm-cell');
+    if (!cell || !gridEl.contains(cell)) return;
+    var r = parseInt(cell.dataset.r, 10);
+    var c = parseInt(cell.dataset.c, 10);
+    if (isNaN(r) || isNaN(c) || r < 0 || r >= size || c < 0 || c >= size) return;
+    var num = grid[r][c];
+    if (num === currentIndex) return;
+    if (num !== currentIndex + 1) {
+      clearWrong();
+      cell.classList.add('nm-wrong');
+      wrongTimer = setTimeout(function () {
+        cell.classList.remove('nm-wrong');
+        wrongTimer = null;
+      }, 300);
+      msgEl.textContent = '需要点击数字 ' + (currentIndex + 1);
       return;
     }
+    var curPos = findPos(currentIndex);
+    if (!isAdjacent(curPos, { r: r, c: c })) {
+      clearWrong();
+      cell.classList.add('nm-wrong');
+      wrongTimer = setTimeout(function () {
+        cell.classList.remove('nm-wrong');
+        wrongTimer = null;
+      }, 300);
+      msgEl.textContent = '必须点击相邻的格子';
+      return;
+    }
+    clearHint();
+    clearWrong();
+    currentIndex = num;
+    moves++;
+    msgEl.textContent = '下一步：' + (currentIndex + 1);
+    if (currentIndex === totalCells - 1) {
+      finishGame();
+    } else {
+      render();
+    }
+  }
+
+  function showHint() {
+    if (gameOver) return;
+    clearHint();
+    var next = currentIndex + 1;
+    if (next > totalCells - 1) return;
+    var pos = findPos(next);
+    if (!pos) return;
     var cells = gridEl.querySelectorAll('.nm-cell');
     for (var i = 0; i < cells.length; i++) {
-      var r = parseInt(cells[i].dataset.r, 10);
-      var c = parseInt(cells[i].dataset.c, 10);
-      if (r === pos.r && c === pos.c) {
-        cells[i].classList.add('nm-hint');
+      if (parseInt(cells[i].dataset.r, 10) === pos.r && parseInt(cells[i].dataset.c, 10) === pos.c) {
         hintCell = cells[i];
+        hintCell.classList.add('nm-hint');
         break;
       }
     }
-    if (hintTimer) clearTimeout(hintTimer);
     hintTimer = setTimeout(function () {
-      if (hintCell) {
-        hintCell.classList.remove('nm-hint');
-        hintCell = null;
-      }
-    }, 2000);
+      clearHint();
+    }, 1500);
   }
 
-  function reset() {
+  function restart() {
+    clearHint();
+    clearWrong();
+    hideOverlay();
     gameOver = false;
     currentIndex = 0;
     moves = 0;
-    if (hintCell) { hintCell.classList.remove('nm-hint'); hintCell = null; }
-    if (hintTimer) { clearTimeout(hintTimer); hintTimer = null; }
-    hideOverlay();
-    msgEl.textContent = '按数字顺序点击相邻格子';
-    msgEl.className = 'nm-msg';
     generateGrid();
+    msgEl.textContent = '按数字顺序点击相邻格子';
     render();
   }
 
   gridEl.addEventListener('click', handleClick);
-  restartBtn.addEventListener('click', reset);
-  hintBtn.addEventListener('click', hint);
+  restartBtn.addEventListener('click', restart);
+  hintBtn.addEventListener('click', showHint);
 
-  reset();
+  loadBest();
+  restart();
+
+  return function destroy() {
+    clearHint();
+    clearWrong();
+    gridEl.removeEventListener('click', handleClick);
+    restartBtn.removeEventListener('click', restart);
+    hintBtn.removeEventListener('click', showHint);
+    if (wrap.parentNode) wrap.parentNode.removeChild(wrap);
+  };
 }
 }
